@@ -19,7 +19,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 import sys
 import csv
 import json
-import pandas as pd
 from pathlib import Path
 from typing import Optional, Union, Sequence, Literal
 

@@ -51,6 +51,7 @@ Storage of images, groups and clicks, independent of Qt.
     ./api_doc/annotation_session
     ./api_doc/click_manager
     ./api_doc/common
+    ./api_doc/histogram_tools
 
 Qt widgets
 ~~~~~~~~~~
@@ -63,7 +64,10 @@ Image viewer and custom-painted plots, reusable in other applications.
     ./api_doc/qt_image_tool_window
     ./api_doc/qt_image_viewer
     ./api_doc/qt_histogram
+    ./api_doc/qt_histogram_window
     ./api_doc/qt_profile_plot
+    ./api_doc/qt_profile_settings_window
+    ./api_doc/qt_settings_widgets
     ./api_doc/qt_linear_interpolator
 
 Appearance

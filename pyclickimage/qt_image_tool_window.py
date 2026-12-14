@@ -19,6 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Optional, Sequence
 
@@ -26,10 +27,12 @@ import cv2
 import numpy as np
 from PyQt5 import QtCore, QtGui, QtWidgets
 
-from .qt_histogram import QtHistogram
+from .histogram_tools import histogram_counts
+from .qt_histogram_window import HistogramChannel, QtHistogramWindow
 from .qt_image_viewer import QtImageViewer
 from .qt_linear_interpolator import QtLinearInterpolator
 from .qt_profile_plot import QtProfilePlot
+from .qt_profile_settings_window import QtProfileSettingsWindow
 from . import theme as _theme
 
 # ==========================================================================
@@ -68,6 +71,19 @@ def _build_colormaps() -> dict[str, Optional[int]]:
 
 COLORMAPS: dict[str, Optional[int]] = _build_colormaps()
 """dict[str, int or None]: Colormaps proposed by the window."""
+
+
+# ==========================================================================
+# Channel colors
+# ==========================================================================
+
+CHANNEL_COLORS: dict[str, QtGui.QColor] = {
+    "R": QtGui.QColor(214, 39, 40),
+    "G": QtGui.QColor(44, 160, 44),
+    "B": QtGui.QColor(31, 119, 220),
+}
+"""dict[str, QColor]: Curve colors of the channels of color images, in
+the profiles and the histogram."""
 
 
 # ==========================================================================
@@ -550,57 +566,6 @@ def colorize(
     )
 
 
-def histogram_counts(
-    values: np.ndarray,
-    number_of_bins: int = 256,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Compute a histogram over the finite values of an array.
-
-    Parameters
-    ----------
-    values : numpy.ndarray
-        Values of any shape.
-    number_of_bins : int, default=256
-        Number of equally spaced bins.
-
-    Returns
-    -------
-    counts : numpy.ndarray
-        ``float64`` array of length ``number_of_bins``.
-    edges : numpy.ndarray
-        ``float64`` array of length ``number_of_bins + 1``.
-
-    Notes
-    -----
-    The result is meant for :meth:`QtHistogram.set_bins`. Binning with
-    :func:`numpy.histogram` keeps large images fast.
-
-    A constant array produces a range widened with :func:`widen_range`.
-    An array without finite values produces zero counts on ``[0, 1]``.
-    """
-    values = np.asarray(values).ravel()
-
-    if np.issubdtype(values.dtype, np.floating):
-        values = values[np.isfinite(values)]
-
-    if values.size == 0:
-        edges = np.linspace(0.0, 1.0, number_of_bins + 1)
-        return np.zeros(number_of_bins), edges
-
-    vmin, vmax = widen_range(
-        float(np.min(values)),
-        float(np.max(values)),
-    )
-
-    counts, edges = np.histogram(
-        values,
-        bins=number_of_bins,
-        range=(vmin, vmax),
-    )
-
-    return counts.astype(np.float64), edges.astype(np.float64)
-
-
 def fit_nodes_to_domain(
     nodes: Sequence[Sequence[float]],
     xmin: float,
@@ -699,12 +664,18 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
     - zoom, pan, crosshair and markers (through :class:`QtImageViewer`);
     - horizontal and vertical intensity profiles under the cursor,
-      arranged in a resizable 2 x 2 grid;
-    - a histogram of the whole image, or of a region selected with a
-      right-button drag;
+      arranged in a resizable 2 x 2 grid, configured in the *Profile
+      settings* window (intensity range, full image or follow view,
+      original or processed values, averaged lines). Color images give
+      one curve per channel (R, G, B) plus the luminance (Y);
+    - a histogram window (whole image, visible area or region selected
+      with a right-button drag; original or processed values; one curve
+      per channel for color images) with statistics;
     - an intensity interpolation: a piecewise-linear curve
       (:class:`QtLinearInterpolator`) mapping intensities to the
-      normalized display range, followed by an OpenCV colormap.
+      normalized display range, followed by an OpenCV colormap. The
+      histogram of the analyzed region is drawn behind the curve, and
+      *Auto contrast* fits the curve to its percentiles.
 
     It can be used on its own, or embedded in another application which
     manages the images (``set_image``) and listens to the re-emitted
@@ -722,9 +693,6 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         host application manages the images.
     show_profiles : bool, default=False
         Initial visibility of the profiles.
-    half_shift : bool, default=True
-        Coordinate convention of the viewer. ``True`` places the center
-        of the first pixel at ``(0, 0)``.
     image_proportion : tuple of float, default=(0.8, 0.8)
         Initial ``(horizontal, vertical)`` fraction of the area given to
         the image cell when the profiles are visible. The profiles share
@@ -754,8 +722,9 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         Emitted after the displayed pixels were recomputed (image,
         colormap, nodes or display mode change).
 
-    All coordinates are image coordinates, following the viewer
-    convention (see ``half_shift``).
+    All coordinates are image coordinates with the pixel-center
+    convention of the viewer: the center of pixel ``(i, j)`` is at
+    ``(i, j)``.
 
     Attributes
     ----------
@@ -764,8 +733,13 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         (crosshair, markers...).
     horizontal_profile, vertical_profile : QtProfilePlot
         Profile widgets.
+    profile_settings : QtProfileSettingsWindow
+        Settings of the profiles (intensity and position axes, plotted
+        values, averaged lines), shown by *Profile settings…*.
+    histogram_window : QtHistogramWindow
+        Histogram window (settings, plot and statistics).
     histogram : QtHistogram
-        Histogram widget (displayed in a separate window).
+        Plot widget of :attr:`histogram_window`.
     interpolator : QtLinearInterpolator
         Interpolation curve (displayed in a separate window).
     source_image : numpy.ndarray or None
@@ -880,7 +854,6 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         parent: QtWidgets.QWidget | None = None,
         remove_open: bool = False,
         show_profiles: bool = False,
-        half_shift: bool = True,
         image_proportion: tuple[float, float] = (0.8, 0.8),
     ):
         """Initialize the window.
@@ -893,8 +866,6 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             Whether to remove the *Open* action.
         show_profiles : bool, default=False
             Initial visibility of the profiles.
-        half_shift : bool, default=True
-            Coordinate convention of the viewer.
         image_proportion : tuple of float, default=(0.8, 0.8)
             Initial ``(horizontal, vertical)`` fraction of the image
             cell.
@@ -935,7 +906,6 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         # Displayed image is always uint8 RGB.
         self.display_image: Optional[np.ndarray] = None
 
-        self.histogram_window: Optional[QtWidgets.QMainWindow] = None
         self.interpolation_window: Optional[QtWidgets.QMainWindow] = None
 
         # Dtype of the image the interpolation was configured for. The
@@ -950,12 +920,20 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         # or cropped to the actual image intensities (True).
         self._crop_x_axis = False
 
-        # Intensity axis of the profiles: nominal range of the dtype
-        # (False) or range of the displayed profile (True).
-        self._fit_profiles = False
+        # ------------------------------------------------------------------
+        # Profile state (settings: see profile_settings)
+        # ------------------------------------------------------------------
 
-        # Ticks of the nominal range, computed in set_image.
-        self._profile_ticks: Optional[list[float]] = None
+        # Pixel (column, row) of the last cursor position, or None.
+        self._profile_cursor: Optional[tuple[int, int]] = None
+
+        # Curves currently displayed, per profile ("horizontal",
+        # "vertical"), used by the "curve" intensity mode.
+        self._profile_curves: dict[str, list[np.ndarray]] = {}
+
+        # Finite (min, max) of the whole image per source ("original",
+        # "processed"). Reset when the image or the interpolation changes.
+        self._image_ranges: dict[str, tuple[float, float]] = {}
 
         # Image cell fractions (horizontal, vertical), see _apply_proportions.
         self._image_proportion = [0.8, 0.8]
@@ -965,7 +943,7 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         # Viewer
         # ------------------------------------------------------------------
 
-        self.viewer = QtImageViewer(half_shift=half_shift)
+        self.viewer = QtImageViewer()
 
         # Markers are managed by the host application.
         self.viewer.auto_marker = False
@@ -990,6 +968,10 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         self.vertical_profile.show_axes = True
         self.vertical_profile.setMinimumWidth(150)
 
+        self.profile_settings = QtProfileSettingsWindow(
+            self, reference_plot=self.horizontal_profile
+        )
+
         # ------------------------------------------------------------------
         # Interpolation
         # ------------------------------------------------------------------
@@ -1010,10 +992,19 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         # Histogram
         # ------------------------------------------------------------------
 
-        self.histogram = QtHistogram()
-        self.histogram.x_title = "Intensity"
-        self.histogram.show_grid = True
-        self.histogram.show_axes = True
+        self.histogram_window = QtHistogramWindow(self)
+        self.histogram = self.histogram_window.histogram
+
+        # Pixel bounds (x1, y1, x2, y2) of the last right-drag selection,
+        # end excluded, or None.
+        self._histogram_selection: Optional[tuple[int, int, int, int]] = None
+
+        # The histograms are recomputed shortly after the last change
+        # (image, view, settings), not at each intermediate pan step.
+        self._histogram_timer = QtCore.QTimer(self)
+        self._histogram_timer.setSingleShot(True)
+        self._histogram_timer.setInterval(80)
+        self._histogram_timer.timeout.connect(self._refresh_histograms)
 
         # ------------------------------------------------------------------
         # UI
@@ -1107,23 +1098,18 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             "Show the intensity profiles under the cursor"
         )
 
-        self.fit_profiles_action = toolbar.addAction("Fit profiles")
-        self.fit_profiles_action.setCheckable(True)
-        self.fit_profiles_action.setChecked(self._fit_profiles)
-        self.fit_profiles_action.setToolTip(
-            "Checked: the intensity axis of the profiles spans the minimum "
-            "and maximum of the displayed profile.\nUnchecked: it spans the "
-            "full range of the image type (for example 0 - 255 for 8-bit "
-            "images, 0 - 1 for floating point)."
+        self.profile_settings_action = toolbar.addAction(
+            "Profile settings…"
         )
-
-        # Only meaningful while the profiles are shown.
-        self.fit_profiles_action.setEnabled(False)
+        self.profile_settings_action.setToolTip(
+            "Intensity and position axes of the profiles, averaged width, "
+            "original or processed values"
+        )
 
         self.histogram_action = toolbar.addAction("Histogram")
         self.histogram_action.setToolTip(
-            "Histogram of the image (right-drag on the image: "
-            "histogram of a region)"
+            "Histogram and statistics of the image (right-drag on the "
+            "image: histogram of a region)"
         )
 
         toolbar.addSeparator()
@@ -1204,7 +1190,8 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
         help_label = QtWidgets.QLabel(
             "Double-click: add a node  ·  Drag: move  ·  "
-            "Right-click: remove  ·  Values outside the curve are black."
+            "Right-click: remove  ·  Values outside the curve are black. "
+            "Background: histogram of the analyzed values (log scale)."
         )
         help_label.setWordWrap(True)
         layout.addWidget(help_label)
@@ -1243,6 +1230,34 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
         layout.addLayout(row)
 
+        row = QtWidgets.QHBoxLayout()
+        row.addStretch(1)
+        row.addWidget(QtWidgets.QLabel("Saturation"))
+
+        self.auto_contrast_spin = QtWidgets.QDoubleSpinBox()
+        self.auto_contrast_spin.setRange(0.0, 49.9)
+        self.auto_contrast_spin.setDecimals(2)
+        self.auto_contrast_spin.setSingleStep(0.1)
+        self.auto_contrast_spin.setValue(0.5)
+        self.auto_contrast_spin.setSuffix(" %")
+        self.auto_contrast_spin.setToolTip(
+            "Percentage of values saturated on each side by Auto contrast"
+        )
+        row.addWidget(self.auto_contrast_spin)
+
+        self.auto_contrast_button = QtWidgets.QPushButton("Auto contrast")
+        self.auto_contrast_button.setToolTip(
+            "Straight ramp between the percentiles of the analyzed values "
+            "(region of the histogram window when it is open, whole image "
+            "otherwise)"
+        )
+        self.auto_contrast_button.clicked.connect(
+            lambda: self.auto_contrast(self.auto_contrast_spin.value())
+        )
+        row.addWidget(self.auto_contrast_button)
+
+        layout.addLayout(row)
+
         return panel
 
     def _connect_signals(self):
@@ -1271,12 +1286,16 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             self.set_profiles_visible
         )
 
-        self.fit_profiles_action.toggled.connect(
-            self.set_profiles_fitted
+        self.profile_settings_action.triggered.connect(
+            self.open_profile_settings
         )
 
-        self.profiles_action.toggled.connect(
-            self.fit_profiles_action.setEnabled
+        self.profile_settings.axes_changed.connect(
+            self._update_profile_axes
+        )
+
+        self.profile_settings.curves_changed.connect(
+            self._update_profile_data
         )
 
         self.histogram_action.triggered.connect(
@@ -1317,9 +1336,32 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             self.compute_histogram_on_rectangle
         )
 
+        # Invalidate the processed values before redrawing the image.
+        self.interpolator.nodes_changed.connect(
+            self._on_nodes_changed
+        )
+
         self.interpolator.nodes_changed.connect(
             self.update_image
         )
+
+        self.viewer.view_changed.connect(
+            self._on_view_changed
+        )
+
+        self.histogram_window.settings_changed.connect(
+            self._schedule_histogram_refresh
+        )
+
+        # Hides the region rectangle of the selection.
+        self.histogram_window.closed.connect(
+            self._schedule_histogram_refresh
+        )
+
+        # Follow view: the X range depends on the position of the
+        # profiles relative to the viewer.
+        self.horizontal_profile.installEventFilter(self)
+        self.vertical_profile.installEventFilter(self)
 
         self.interpolator.nodes_changed.connect(
             self._update_interpolation_indicator
@@ -1401,17 +1443,7 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         self.original_image = scalar
         self.processed_image = None
 
-        # Nominal intensity range of the dtype, used by the profiles when
-        # they are not fitted ([0, iinfo.max] for unsigned integers,
-        # [0, 1] for floating point).
-        if np.issubdtype(scalar.dtype, np.integer):
-            info = np.iinfo(scalar.dtype)
-            vmin, vmax = float(info.min), float(info.max)
-        else:
-            vmin, vmax = 0.0, 1.0
-
-        self._profile_ticks = list(np.linspace(vmin, vmax, 5))
-        self._apply_profile_range()
+        self._image_ranges.clear()
 
         # Configure the interpolator using the real image range.
         self._configure_interpolator()
@@ -1431,9 +1463,8 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         )
 
         self.clear_profiles()
-
-        if self.histogram_window is not None:
-            self.histogram_window.close()
+        self._update_profile_axes()
+        self._schedule_histogram_refresh()
 
         self.image_changed.emit()
 
@@ -1474,7 +1505,7 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
     def clear_image(self) -> None:
         """Remove the current image.
 
-        The viewer, the profiles and the histogram are cleared. The
+        The viewer, the profiles and the histograms are cleared. The
         interpolation nodes are kept. Emits :attr:`image_changed`.
         """
         self.source_image = None
@@ -1482,12 +1513,12 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         self.processed_image = None
         self.display_image = None
 
+        self._image_ranges.clear()
+
         self.viewer.clear_image()
 
         self.clear_profiles()
-
-        if self.histogram_window is not None:
-            self.histogram_window.close()
+        self._schedule_histogram_refresh()
 
         self.cursor_label.setText("Cursor: ---")
         self.statusBar().clearMessage()
@@ -1563,19 +1594,6 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
     # ======================================================================
     # Viewer shortcuts
     # ======================================================================
-
-    @property
-    def half_shift(self) -> bool:
-        """bool: Coordinate convention of the viewer.
-
-        ``True`` places the center of the first pixel at ``(0, 0)``.
-        Shared with :attr:`viewer` (setting one sets the other).
-        """
-        return self.viewer.half_shift
-
-    @half_shift.setter
-    def half_shift(self, value: bool) -> None:
-        self.viewer.half_shift = value
 
     @property
     def auto_marker(self) -> bool:
@@ -1912,6 +1930,8 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         self.interpolation_window.raise_()
         self.interpolation_window.activateWindow()
 
+        self._schedule_histogram_refresh()
+
     # ======================================================================
     # Image processing
     # ======================================================================
@@ -2177,6 +2197,7 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
         if visible:
             self._apply_proportions()
+            self._update_profile_data()
 
     def image_proportion(self) -> tuple[float, float]:
         """Return the proportion of the image cell.
@@ -2312,6 +2333,9 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         event carries the final size of the grid, whereas the window's
         own ``resizeEvent`` happens before the layout is updated.
 
+        It is also installed on both profiles: their geometry defines
+        the position range in *Follow view* mode.
+
         Parameters
         ----------
         watched : QObject
@@ -2330,6 +2354,12 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             and self.is_profiles_visible()
         ):
             self._apply_proportions()
+
+        elif (
+            watched in (self.horizontal_profile, self.vertical_profile)
+            and event.type() in (QtCore.QEvent.Resize, QtCore.QEvent.Move)
+        ):
+            self._update_profile_axes()
 
         return super().eventFilter(watched, event)
 
@@ -2364,66 +2394,416 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
         Notes
         -----
-        With ``half_shift=True`` pixel ``i`` covers ``[i - 0.5, i + 0.5[``
-        (rounding). With ``half_shift=False`` it covers ``[i, i + 1[``
-        (floor).
+        Pixel ``i`` covers ``[i - 0.5, i + 0.5[`` (pixel-center
+        convention), so the index is the rounded coordinate.
         """
-        if self.half_shift:
-            index = int(np.floor(coordinate + 0.5))
-        else:
-            index = int(np.floor(coordinate))
+        index = math.floor(coordinate + 0.5)
 
         return int(np.clip(index, 0, size - 1))
 
-    def is_profiles_fitted(self) -> bool:
-        """Return whether the profile intensity axis is fitted.
+    # ======================================================================
+    # Profile settings
+    # ======================================================================
 
-        Returns
-        -------
-        bool
-            ``True`` if the axis spans the range of the displayed
-            profile, ``False`` if it spans the nominal range of the
-            image type.
+    def open_profile_settings(self) -> None:
+        """Show the *Profile settings* window (:attr:`profile_settings`).
+
+        Changes apply immediately.
         """
-        return self._fit_profiles
+        self.profile_settings.show()
+        self.profile_settings.raise_()
+        self.profile_settings.activateWindow()
 
-    def set_profiles_fitted(self, value: bool) -> None:
-        """Fit (or not) the profile intensity axis to the profile.
+    # ======================================================================
+    # Image channels (shared by the profiles and the histograms)
+    # ======================================================================
+
+    def _mono_color(self) -> QtGui.QColor:
+        """Color of single-channel curves: black, white on a dark plot."""
+        background = self.horizontal_profile.background_color
+
+        if background.lightness() < 128:
+            return QtGui.QColor(235, 235, 235)
+
+        return QtGui.QColor(0, 0, 0)
+
+    def _processed_values(self) -> Optional[np.ndarray]:
+        """Return the interpolated values of the scalar image.
+
+        Computed on demand (the *Processed* display computes them too)
+        and kept until the image or the curve changes.
+        """
+        if self.original_image is None:
+            return None
+
+        if self.processed_image is None:
+            self.processed_image = self.interpolator.interpolate(
+                self.original_image.astype(np.float64)
+            )
+
+        return self.processed_image
+
+    def _image_channels(
+        self,
+        source: str,
+        luminance: bool = True,
+    ) -> list[HistogramChannel]:
+        """Return the 2D arrays analyzed for a source, with their colors.
 
         Parameters
         ----------
-        value : bool
-            ``True``: the axis spans the minimum and maximum of the
-            displayed profile, recomputed at each cursor move.
+        source : str
+            ``"original"`` or ``"processed"``.
+        luminance : bool, default=True
+            For color images, also return the luminance (the scalar
+            image used by the analysis) after R, G and B.
 
-            ``False`` (default): the axis spans the nominal range of
-            the image type, ``[0, numpy.iinfo(dtype).max]`` for unsigned
-            integers and ``[0, 1]`` for floating point.
-
-        Notes
-        -----
-        The setting is kept when the image changes. The toolbar action
-        is kept in sync.
+        Returns
+        -------
+        list of HistogramChannel
+            Whole-image channels, in drawing order: ``R, G, B (, Y)``
+            for an original color image, a single ``"Value"`` channel
+            otherwise. Empty without image.
         """
-        self._fit_profiles = bool(value)
+        if self.original_image is None:
+            return []
 
-        if self.fit_profiles_action.isChecked() != self._fit_profiles:
-            self.fit_profiles_action.blockSignals(True)
-            self.fit_profiles_action.setChecked(self._fit_profiles)
-            self.fit_profiles_action.blockSignals(False)
+        mono = self._mono_color()
 
-        self._apply_profile_range()
+        if source == "processed":
+            return [HistogramChannel("Value", self._processed_values(), mono)]
 
-    def _apply_profile_range(self) -> None:
-        """Set the intensity ticks of both profiles.
+        image = self.source_image
 
-        ``None`` lets :class:`QtProfilePlot` build the ticks from the
-        displayed data; explicit ticks fix the axis to their range.
+        if image is None or image.ndim != 3 or image.shape[2] < 3:
+            return [HistogramChannel("Value", self.original_image, mono)]
+
+        # OpenCV order: B, G, R (, A). The alpha channel is ignored.
+        channels = [
+            HistogramChannel(name, image[:, :, index], CHANNEL_COLORS[name])
+            for name, index in (("R", 2), ("G", 1), ("B", 0))
+        ]
+
+        if luminance:
+            channels.append(HistogramChannel("Y", self.original_image, mono))
+
+        return channels
+
+    def _image_range(self, source: str) -> tuple[float, float]:
+        """Finite ``(min, max)`` of every channel of the whole image.
+
+        Cached per source until the image or the curve changes.
         """
-        ticks = None if self._fit_profiles else self._profile_ticks
+        if source not in self._image_ranges:
+            bounds = [
+                finite_min_max(channel.values)
+                for channel in self._image_channels(source)
+            ]
 
-        self.horizontal_profile.y_ticks = ticks
-        self.vertical_profile.y_ticks = ticks
+            self._image_ranges[source] = widen_range(
+                min(low for low, _ in bounds),
+                max(high for _, high in bounds),
+            )
+
+        return self._image_ranges[source]
+
+    def _type_range(self, source: str) -> tuple[float, float]:
+        """Nominal range of the values of a source.
+
+        - processed values: output range of the interpolation curve;
+        - integer images: ``[iinfo.min, iinfo.max]`` of the dtype;
+        - floating-point images: ``[0, 1]`` when the values fit in it,
+          their finite range otherwise.
+        """
+        if source == "processed":
+            return widen_range(self.interpolator.ymin, self.interpolator.ymax)
+
+        if np.issubdtype(self.original_image.dtype, np.integer):
+            info = np.iinfo(self.original_image.dtype)
+            return float(info.min), float(info.max)
+
+        vmin, vmax = self._image_range(source)
+
+        if vmin >= 0.0 and vmax <= 1.0:
+            return 0.0, 1.0
+
+        return vmin, vmax
+
+    # ======================================================================
+    # Profile values
+    # ======================================================================
+
+    def _profile_y_range(
+        self,
+        curves: list[np.ndarray],
+        x_range: Optional[tuple[float, float]],
+    ) -> tuple[float, float]:
+        """Return the intensity range of one profile.
+
+        Parameters
+        ----------
+        curves : list of numpy.ndarray
+            Curves of the profile (used by the ``"curve"`` mode).
+        x_range : tuple of float or None
+            Visible pixel range of the profile, or ``None`` for all.
+
+        Returns
+        -------
+        tuple of float
+            ``(vmin, vmax)`` with ``vmin < vmax``.
+        """
+        settings = self.profile_settings
+        mode = settings.y_mode
+
+        if mode == "custom":
+            return settings.custom_range
+
+        if mode == "image":
+            return self._image_range(settings.source)
+
+        if mode == "curve" and curves:
+            size = curves[0].size
+
+            if x_range is None:
+                window = slice(None)
+            else:
+                start = max(int(np.ceil(x_range[0])), 0)
+                stop = min(int(np.floor(x_range[1])) + 1, size)
+                window = slice(start, max(stop, start))
+
+            values = np.concatenate([curve[window] for curve in curves])
+            values = values[np.isfinite(values)]
+
+            if values.size:
+                return widen_range(float(values.min()), float(values.max()))
+
+        return self._type_range(settings.source)
+
+    def _average_lines(
+        self,
+        array: np.ndarray,
+        index: int,
+        axis: int,
+    ) -> np.ndarray:
+        """Mean of the lines centered on ``index`` along ``axis``.
+
+        Parameters
+        ----------
+        array : numpy.ndarray
+            2D array.
+        index : int
+            Central row (``axis=0``) or column (``axis=1``).
+        axis : int
+            ``0``: average rows (horizontal profile), ``1``: average
+            columns (vertical profile).
+
+        Returns
+        -------
+        numpy.ndarray
+            1D float64 profile.
+        """
+        half = self.profile_settings.average_width // 2
+        size = array.shape[axis]
+
+        start = max(index - half, 0)
+        stop = min(index + half + 1, size)
+
+        if axis == 0:
+            block = array[start:stop, :]
+        else:
+            block = array[:, start:stop]
+
+        if stop - start == 1:
+            return block.astype(np.float64).ravel()
+
+        return block.astype(np.float64).mean(axis=axis)
+
+    # ======================================================================
+    # Profile display
+    # ======================================================================
+
+    def _profile_view_range(
+        self,
+        plot: QtProfilePlot,
+        horizontal: bool,
+    ) -> Optional[tuple[float, float]]:
+        """Pixel range aligned with the viewer (*Follow view* mode).
+
+        The edges of the plotting area of ``plot`` are projected, in
+        screen coordinates, onto the viewer: the resulting image
+        coordinates become the position range of the profile, so each
+        pixel of the profile is exactly aligned with the image.
+
+        Returns
+        -------
+        tuple of float or None
+            ``(start, end)`` in image coordinates (pixel centers are
+            the pixel indices), or ``None`` when the plot has no valid
+            area.
+        """
+        rect = plot.plot_rect()
+
+        if not rect.isValid():
+            return None
+
+        viewport = self.viewer.viewport()
+        offset = viewport.mapFromGlobal(plot.mapToGlobal(QtCore.QPoint(0, 0)))
+
+        if horizontal:
+            start, _ = self.viewer.map_viewport_to_image(
+                rect.left() + offset.x(), 0
+            )
+            end, _ = self.viewer.map_viewport_to_image(
+                rect.left() + rect.width() + offset.x(), 0
+            )
+        else:
+            _, start = self.viewer.map_viewport_to_image(
+                0, rect.top() + offset.y()
+            )
+            _, end = self.viewer.map_viewport_to_image(
+                0, rect.top() + rect.height() + offset.y()
+            )
+
+        if not end > start:
+            return None
+
+        return start, end
+
+    def _profile_visible_span(
+        self,
+        horizontal: bool,
+    ) -> Optional[tuple[float, float]]:
+        """Visible part of the image in pixel indices (*Full* mode).
+
+        Returns
+        -------
+        tuple of float or None
+            ``(start, end)`` clipped to the image, or ``None`` when the
+            whole image is visible along the axis.
+        """
+        rect = self.viewer.visible_image_rect()
+
+        if rect is None:
+            return None
+
+        height, width = self.original_image.shape
+
+        if horizontal:
+            start, end, size = rect[0], rect[2], width
+        else:
+            start, end, size = rect[1], rect[3], height
+
+        start = max(start, -0.5)
+        end = min(end, size - 0.5)
+
+        # Whole image visible (tolerance of a tenth of a pixel).
+        if start <= -0.4 and end >= size - 0.6:
+            return None
+
+        if end <= start:
+            return None
+
+        return start, end
+
+    def _update_profile_axes(self, *_) -> None:
+        """Update the ranges and the highlighted span of both profiles.
+
+        Called when the view, the layout or a setting changes. Cheap:
+        the profile values are not recomputed.
+        """
+        if self.original_image is None or not self.is_profiles_visible():
+            return
+
+        height, width = self.original_image.shape
+
+        for plot, horizontal, size in (
+            (self.horizontal_profile, True, width),
+            (self.vertical_profile, False, height),
+        ):
+            if self.profile_settings.x_mode == "view":
+                x_range = self._profile_view_range(plot, horizontal)
+                highlight = None
+            else:
+                x_range = (-0.5, size - 0.5)
+                highlight = self._profile_visible_span(horizontal)
+
+            if x_range is None:
+                x_range = (-0.5, size - 0.5)
+
+            key = "horizontal" if horizontal else "vertical"
+
+            plot.x_range = x_range
+            plot.highlight_range = highlight
+            plot.y_range = self._profile_y_range(
+                self._profile_curves.get(key, []),
+                x_range,
+            )
+
+    def _update_profile_data(self) -> None:
+        """Recompute the curves at the last cursor position."""
+        if (
+            self.original_image is None
+            or self._profile_cursor is None
+            or not self.is_profiles_visible()
+        ):
+            self._update_profile_axes()
+            return
+
+        column, row = self._profile_cursor
+        height, width = self.original_image.shape
+
+        horizontal_curves = []
+        vertical_curves = []
+        colors = []
+
+        channels = self._image_channels(
+            self.profile_settings.source,
+            self.profile_settings.show_luminance,
+        )
+
+        for _, array, color in channels:
+            horizontal_curves.append(self._average_lines(array, row, 0))
+            vertical_curves.append(self._average_lines(array, column, 1))
+            colors.append(color)
+
+        self._profile_curves = {
+            "horizontal": horizontal_curves,
+            "vertical": vertical_curves,
+        }
+
+        self.horizontal_profile.set_curves(
+            np.arange(width),
+            list(zip(horizontal_curves, colors)),
+        )
+
+        self.vertical_profile.set_curves(
+            np.arange(height),
+            list(zip(vertical_curves, colors)),
+        )
+
+        self._update_profile_axes()
+
+    def _on_nodes_changed(self) -> None:
+        """Forget the processed values when the curve changes."""
+        self.processed_image = None
+        self._image_ranges.pop("processed", None)
+
+        if self.profile_settings.source == "processed":
+            self._update_profile_data()
+
+        if self.histogram_window.source == "processed":
+            self._schedule_histogram_refresh()
+
+    def _on_view_changed(self) -> None:
+        """Follow the zoom and the pan of the viewer.
+
+        Updates the profile axes, and the histograms when they analyze
+        the visible area.
+        """
+        self._update_profile_axes()
+
+        if self._analysis_region() == "view":
+            self._schedule_histogram_refresh()
 
     def update_profiles(
         self,
@@ -2441,6 +2821,9 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
         -----
         The cursor label is updated even when the profiles are hidden.
         In *Processed* mode it also shows the mapped value.
+
+        The curves depend on the profile settings, see
+        :meth:`open_profile_settings`.
         """
         if self.original_image is None:
             return
@@ -2465,28 +2848,12 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
         self.cursor_label.setText(text)
 
+        self._profile_cursor = (x, y)
+
         if not self.is_profiles_visible():
             return
 
-        horizontal_values = (
-            image[y, :]
-            .astype(np.float64)
-        )
-
-        vertical_values = (
-            image[:, x]
-            .astype(np.float64)
-        )
-
-        self.horizontal_profile.set_data(
-            np.arange(width),
-            horizontal_values,
-        )
-
-        self.vertical_profile.set_data(
-            np.arange(height),
-            vertical_values,
-        )
+        self._update_profile_data()
 
     def clear_profiles(self) -> None:
         """Clear the profiles and the cursor label.
@@ -2500,33 +2867,37 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             else "Cursor: outside image"
         )
 
+        self._profile_cursor = None
+        self._profile_curves = {}
+
         self.horizontal_profile.clear()
         self.vertical_profile.clear()
 
-    def hide_profile_cursor(self):
-        """Update the cursor label when the cursor leaves the image."""
-        self.cursor_label.setText(
-            "Cursor: outside image"
-        )
-
-     # ======================================================================
+    # ======================================================================
     # Histogram
     # ======================================================================
 
-    def compute_histogram_on_image(self) -> None:
-        """Show the histogram of the whole scalar image.
+    def open_histogram(self) -> None:
+        """Show the histogram window with its current settings.
 
-        Connected to the *Histogram* action. The histogram is recomputed
-        at each call.
+        The histogram, its statistics and the interpolation background
+        are then kept up to date (image, view, curve and settings
+        changes) while the window is open.
         """
-        if self.original_image is None:
-            return
+        self.histogram_window.show()
+        self.histogram_window.raise_()
+        self.histogram_window.activateWindow()
 
-        counts, edges = histogram_counts(self.original_image)
+        self._schedule_histogram_refresh()
 
-        self.histogram.set_bins(counts, edges)
+    def compute_histogram_on_image(self) -> None:
+        """Show the histogram of the whole image.
 
-        self.update_histogram("Histogram")
+        Connected to the *Histogram* action: selects the ``"image"``
+        region of the histogram window and opens it.
+        """
+        self.histogram_window.region = "image"
+        self.open_histogram()
 
     def compute_histogram_on_rectangle(
         self,
@@ -2537,7 +2908,10 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
     ) -> None:
         """Show the histogram of a rectangular region.
 
-        Connected to :attr:`QtImageViewer.rectangle_selected`.
+        Connected to :attr:`QtImageViewer.rectangle_selected`: stores the
+        region, selects the ``"selection"`` region of the histogram
+        window and opens it. The region stays drawn on the image while
+        it is analyzed.
 
         Parameters
         ----------
@@ -2548,56 +2922,190 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
 
         Notes
         -----
-        The region is converted to pixel indices with the same convention
-        as the profiles, so it is consistent with ``half_shift``.
+        The region keeps the pixels whose center (integer coordinates)
+        is inside the rectangle.
         """
         if self.original_image is None:
             return
 
-        image_height, image_width = self.original_image.shape
-
-        shift = 0.5 if self.half_shift else 0.0
-
-        x1 = max(0, int(round(x + shift)))
-        y1 = max(0, int(round(y + shift)))
-        x2 = min(image_width, int(round(x + shift + width)))
-        y2 = min(image_height, int(round(y + shift + height)))
-
-        if x2 <= x1 or y2 <= y1:
-            return
-
-        values = self.original_image[y1:y2, x1:x2]
-
-        counts, edges = histogram_counts(values)
-
-        self.histogram.set_bins(counts, edges)
-
-        self.update_histogram(
-            f"Histogram - region x=[{x1}, {x2}[, y=[{y1}, {y2}["
+        self._histogram_selection = (
+            math.ceil(x),
+            math.ceil(y),
+            math.floor(x + width) + 1,
+            math.floor(y + height) + 1,
         )
 
-    def update_histogram(self, title: str = "Histogram") -> None:
-        """Show the histogram window with its current bins.
+        self.histogram_window.region = "selection"
+        self.open_histogram()
 
-        The window is created on first use, as a child window of this
-        widget.
+    def _analysis_region(self) -> str:
+        """Region used by the histograms and by *Auto contrast*.
+
+        The region of the histogram window while it is open, the whole
+        image otherwise.
+        """
+        if self.histogram_window.isVisible():
+            return self.histogram_window.region
+
+        return "image"
+
+    def _region_bounds(self, region: str) -> tuple[int, int, int, int]:
+        """Return the pixel bounds ``(x1, y1, x2, y2)`` of a region.
 
         Parameters
         ----------
-        title : str, default="Histogram"
-            Title of the histogram window.
+        region : str
+            A key of :data:`qt_histogram_window.HISTOGRAM_REGIONS`.
+
+        Returns
+        -------
+        tuple of int
+            Bounds clipped to the image, ends excluded. The whole image
+            when the region is empty (no selection, nothing visible).
         """
-        if self.histogram_window is None:
-            self.histogram_window = QtWidgets.QMainWindow(self)
-            self.histogram_window.setWindowFlags(QtCore.Qt.Window)
-            self.histogram_window.setCentralWidget(self.histogram)
-            self.histogram_window.resize(700, 450)
+        height, width = self.original_image.shape
+        bounds = None
 
-        self.histogram_window.setWindowTitle(title)
+        if region == "view":
+            rect = self.viewer.visible_image_rect()
 
-        self.histogram_window.show()
-        self.histogram_window.raise_()
-        self.histogram_window.activateWindow()
+            if rect is not None:
+                # Pixel i covers [i - 0.5, i + 0.5]: keep the pixels at
+                # least partly visible.
+                bounds = (
+                    math.floor(rect[0] + 0.5),
+                    math.floor(rect[1] + 0.5),
+                    math.ceil(rect[2] + 0.5),
+                    math.ceil(rect[3] + 0.5),
+                )
+
+        elif region == "selection":
+            bounds = self._histogram_selection
+
+        if bounds is None:
+            return 0, 0, width, height
+
+        x1, x2 = np.clip([bounds[0], bounds[2]], 0, width)
+        y1, y2 = np.clip([bounds[1], bounds[3]], 0, height)
+
+        if x2 <= x1 or y2 <= y1:
+            return 0, 0, width, height
+
+        return int(x1), int(y1), int(x2), int(y2)
+
+    def _schedule_histogram_refresh(self, *_) -> None:
+        """Recompute the histograms shortly, see :meth:`_refresh_histograms`."""
+        self._histogram_timer.start()
+
+    def _refresh_histograms(self) -> None:
+        """Recompute every histogram of the analyzed region.
+
+        Only the open windows are updated:
+
+        - histogram window: channels of its source and region, title,
+          and region rectangle on the image (``"selection"`` region);
+        - interpolation window: histogram of the scalar image over the
+          curve domain, drawn behind the curve.
+        """
+        window = self.histogram_window
+        self.viewer.clear_region()
+
+        if self.original_image is None:
+            window.set_channels([], (0.0, 1.0))
+            self.interpolator.set_background_histogram(None)
+            return
+
+        region = self._analysis_region()
+        x1, y1, x2, y2 = self._region_bounds(region)
+        crop = (slice(y1, y2), slice(x1, x2))
+
+        if window.isVisible():
+            window.set_channels(
+                [
+                    channel._replace(values=channel.values[crop])
+                    for channel in self._image_channels(window.source)
+                ],
+                self._type_range(window.source),
+            )
+            window.setWindowTitle(
+                f"Histogram - x=[{x1}, {x2}[, y=[{y1}, {y2}["
+            )
+
+            if region == "selection" and self._histogram_selection:
+                # Pixel x1 starts at x1 - 0.5.
+                self.viewer.set_region(x1 - 0.5, y1 - 0.5, x2 - x1, y2 - y1)
+
+        if self.interpolation_window is not None and (
+            self.interpolation_window.isVisible()
+        ):
+            counts, edges = histogram_counts(
+                self.original_image[crop],
+                256,
+                (self.interpolator.xmin, self.interpolator.xmax),
+            )
+            self.interpolator.set_background_histogram(counts, edges)
+
+    def auto_contrast(self, saturation: float = 0.5) -> None:
+        """Fit the interpolation curve to the analyzed values.
+
+        The curve becomes a straight ramp between the ``saturation`` and
+        ``100 - saturation`` percentiles of the scalar image: values
+        below are mapped to ``ymin``, values above to ``ymax``. The
+        values come from the region of the histogram window when it is
+        open, from the whole image otherwise.
+
+        Parameters
+        ----------
+        saturation : float, default=0.5
+            Percentage of values saturated on each side, in ``[0, 50[``.
+
+        Raises
+        ------
+        ValueError
+            If ``saturation`` is not in ``[0, 50[``.
+
+        Notes
+        -----
+        Nothing is changed when the analyzed values are constant (a
+        message is shown in the status bar).
+        """
+        if not 0.0 <= saturation < 50.0:
+            raise ValueError("saturation must be in [0, 50[.")
+
+        if self.original_image is None:
+            return
+
+        x1, y1, x2, y2 = self._region_bounds(self._analysis_region())
+        values = self.original_image[y1:y2, x1:x2].astype(np.float64).ravel()
+        values = values[np.isfinite(values)]
+
+        xmin, xmax = self.interpolator.xmin, self.interpolator.xmax
+        ymin, ymax = self.interpolator.ymin, self.interpolator.ymax
+
+        if values.size == 0:
+            return
+
+        low, high = np.clip(
+            np.percentile(values, [saturation, 100.0 - saturation]),
+            xmin,
+            xmax,
+        )
+
+        if high <= low:
+            self.statusBar().showMessage(
+                "Auto contrast: the analyzed values are constant.", 5000
+            )
+            return
+
+        # Ramp ends equal to the domain ends merge with the end nodes.
+        ramp = [(low, ymin), (high, ymax)]
+        nodes = (
+            [(xmin, ymin)]
+            + [node for node in ramp if xmin < node[0] < xmax]
+            + [(xmax, ymax)]
+        )
+
+        self.interpolator.set_nodes(nodes)
 
     # ======================================================================
     # Nodes persistence
@@ -2798,3 +3306,7 @@ class QtImageToolWindow(QtWidgets.QMainWindow):
             ),
             theme,
         )
+
+        # Single-channel curves are black, or white on a dark plot.
+        self._update_profile_data()
+        self._schedule_histogram_refresh()

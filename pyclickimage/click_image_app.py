@@ -16,7 +16,6 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-import sys
 from pathlib import Path
 from typing import Optional, Dict
 
@@ -138,13 +137,10 @@ class ClickImageApp(QtWidgets.QMainWindow):
 
         # Image viewer: QtImageToolWindow embedded as a widget.
         # Images are managed by this application, so "Open" is removed.
-        self.image_tool = QtImageToolWindow(
-            remove_open=True,
-            half_shift=True,
-        )
+        self.image_tool = QtImageToolWindow(remove_open=True)
 
         # Direct access to the underlying QtImageViewer (markers,
-        # crosshair, half-shift).
+        # crosshair).
         self.viewer = self.image_tool.viewer
 
         self.image_tool.auto_marker = False
@@ -462,12 +458,6 @@ class ClickImageApp(QtWidgets.QMainWindow):
         self.int_precision_checkbox.stateChanged.connect(self.on_precision_changed)
 
         click_layout.addWidget(self.int_precision_checkbox)
-
-        self.half_shift_checkbox = QtWidgets.QCheckBox("Half-shift coordinates")
-        self.half_shift_checkbox.setChecked(True)
-        self.half_shift_checkbox.stateChanged.connect(self.on_half_shift_changed)
-
-        click_layout.addWidget(self.half_shift_checkbox)
 
         self.side.addWidget(click_box)
 
@@ -1479,44 +1469,6 @@ class ClickImageApp(QtWidgets.QMainWindow):
 
         self.update()
 
-    def on_half_shift_changed(self, state):
-        r"""
-        Toggle half-shift mode for the whole session.
-        """
-
-        half_shift = state == QtCore.Qt.Checked
-
-        has_clicks = any(
-            entry.click_manager.n_clicks > 0 for entry in self.session.images
-        )
-
-        if has_clicks:
-
-            msg = QtWidgets.QMessageBox(self)
-
-            msg.setWindowTitle("Existing clicks detected")
-            msg.setText(
-                "Do you want to shift all previous clicked points "
-                "by 0.5 to match the new coordinate system?"
-            )
-            msg.setInformativeText("No = keep clicks\nYes = shift clicks")
-            msg.setStandardButtons(QtWidgets.QMessageBox.No | QtWidgets.QMessageBox.Yes)
-            msg.setDefaultButton(QtWidgets.QMessageBox.Yes)
-
-            if msg.exec_() == QtWidgets.QMessageBox.Yes:
-
-                if half_shift:
-                    self.session.apply_half_shift(mode="on")
-                else:
-                    self.session.apply_half_shift(mode="off")
-
-        self.viewer.half_shift = half_shift
-
-        self._append_log(f"Half-Shift mode: {half_shift}")
-
-        self._is_saved = False
-        self.update()
-
     def on_remove_last_click(self) -> None:
         r"""
         Remove the last click.
@@ -2275,11 +2227,6 @@ class ClickImageApp(QtWidgets.QMainWindow):
                         "Display rounded coordinates. Stored coordinates "
                         "are not modified.",
                     ),
-                    (
-                        "Half-shift coordinates",
-                        "Coordinate convention, see the "
-                        "<b>Coordinates</b> tab.",
-                    ),
                 ]
             )
             + """
@@ -2329,32 +2276,20 @@ class ClickImageApp(QtWidgets.QMainWindow):
                 downward.</li>
             </ul>
 
-            <h3>Pixel reference (half-shift)</h3>
-            """
-            + table(
-                [
-                    (
-                        "Half-shift enabled (default)",
-                        "The <b>center</b> of the first pixel is "
-                        "<code>(0, 0)</code>.<br>"
-                        "Pixel <code>n</code> covers "
-                        "<code>[n - 0.5, n + 0.5]</code>.",
-                    ),
-                    (
-                        "Half-shift disabled",
-                        "The <b>top-left corner</b> of the first pixel is "
-                        "<code>(0, 0)</code>.<br>"
-                        "Pixel <code>n</code> covers "
-                        "<code>[n, n + 1]</code>.",
-                    ),
-                ],
-                header=("Convention", "Meaning"),
-            )
-            + """
+            <h3>Pixel reference</h3>
+
             <p>
-            When the option is changed and clicks already exist, the
-            application asks whether the existing clicks should be shifted
-            by 0.5 pixel to keep pointing at the same image locations.
+            Integer coordinates are pixel <b>centers</b>: the center of
+            the first pixel is <code>(0, 0)</code> and pixel
+            <code>n</code> covers <code>[n - 0.5, n + 0.5]</code>.
+            Clicking the center of pixel <code>image[y, x]</code> gives
+            exactly <code>(x, y)</code>.
+            </p>
+
+            <p>
+            Tools using the top-left corner convention (pixel
+            <code>n</code> covers <code>[n, n + 1]</code>) only need to
+            add <code>0.5</code> to the coordinates read from a session.
             </p>
 
             <h3>Displayed precision</h3>
@@ -2440,13 +2375,26 @@ class ClickImageApp(QtWidgets.QMainWindow):
                         "Profiles",
                         "Horizontal profile (below the image) and vertical "
                         "profile (right of the image) through the cursor "
-                        "position. Drag the separators to resize them.",
+                        "position. Drag the separators to resize them. "
+                        "Color images give R, G, B (and luminance Y) curves.",
+                    ),
+                    (
+                        "Profile settings…",
+                        "Intensity axis (type, image, curve or custom range), "
+                        "position axis (full image, or following the zoom "
+                        "and pan pixel by pixel; otherwise the visible part "
+                        "is highlighted), original or processed values, and "
+                        "number of averaged lines (odd) to reduce the noise.",
                     ),
                     (
                         "Histogram",
-                        "Histogram of the whole image. <i>Cumulative</i> and "
-                        "<i>Percentage</i> modes are available below the "
-                        "plot.",
+                        "Histogram and statistics of the whole image, of the "
+                        "visible area (follows the zoom) or of a region "
+                        "selected with a right-drag (drawn on the image). "
+                        "Original or processed values, one curve per channel "
+                        "for color images, X axis range and number of bins. "
+                        "<i>Cumulative</i>, <i>Percentage</i> and <i>Log "
+                        "scale</i> displays; hover a bin to read its count.",
                     ),
                     (
                         "Right button drag",
@@ -2512,6 +2460,16 @@ class ClickImageApp(QtWidgets.QMainWindow):
                 range. The option is kept when the image changes.</li>
                 <li>The mouse coordinates are shown in the top-right
                 corner of the plot.</li>
+                <li>The histogram of the analyzed values (log scale) is
+                drawn behind the curve, to place the nodes where the data
+                are.</li>
+                <li><b>Auto contrast</b> replaces the curve by a straight
+                ramp between two percentiles of the values: the
+                <b>Saturation</b> percentage of the darkest and of the
+                brightest values become black and white. The values come
+                from the region of the <b>Histogram</b> window when it is
+                open (whole image, visible area or selection), from the
+                whole image otherwise.</li>
             </ul>
 
             <h3>Examples</h3>

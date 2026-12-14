@@ -19,7 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Literal
+from typing import List
 import csv
 import re
 
@@ -557,31 +557,6 @@ class AnnotationSession:
         except ValueError as exc:
             raise KeyError(f"Group '{group_name}' does not exist.") from exc
 
-    def _find_group(
-        self,
-        group_name: str,
-    ) -> str:
-        r"""
-        Return a group.
-
-        Parameters
-        ----------
-        group_name : str
-            Name of the group.
-
-        Returns
-        -------
-        str
-            Matching group.
-
-        Raises
-        ------
-        KeyError
-            If the group does not exist.
-        """
-
-        return self.groups[self._find_group_index(group_name)]
-
     def add_group(
         self,
         group_name: str,
@@ -1040,33 +1015,6 @@ class AnnotationSession:
         manager, group = annotation
 
         manager.clear_group(group)
-
-    def apply_half_shift(
-        self,
-        mode: Literal["on", "off"],
-    ) -> None:
-        r"""
-        Enable or disable half-shift mode for every image.
-
-        Parameters
-        ----------
-        mode : {"on", "off"}
-            Half-shift mode to apply to every :class:`ClickManager`.
-
-        Raises
-        ------
-        ValueError
-            If ``mode`` is invalid.
-        """
-
-        if mode not in ("on", "off"):
-            raise ValueError("mode must be 'on' or 'off'.")
-
-        for image in self.images:
-            if mode == "on":
-                image.click_manager.to_half_shift_on()
-            else:
-                image.click_manager.to_half_shift_off()
 
     # =========================================================
     # EXPORT

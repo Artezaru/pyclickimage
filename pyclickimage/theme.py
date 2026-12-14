@@ -929,6 +929,8 @@ _PLOT_COLOR_ATTRIBUTES = {
     "_bar_color": "plot_line",
     "_bar_border_color": "plot_line",
     "_coordinate_background_color": "plot_overlay",
+    "_highlight_color": "accent",
+    "_histogram_color": "plot_line",
 }
 
 

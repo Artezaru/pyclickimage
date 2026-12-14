@@ -19,11 +19,24 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 from __future__ import annotations
 
 import math
-from typing import Callable, Sequence
+from typing import Callable, Optional, Sequence, Union
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QColor, QFont, QPainter, QPen
+import numpy as np
+
+from PyQt5.QtCore import QLineF, QRect, QRectF, Qt
+from PyQt5.QtGui import (
+    QColor,
+    QFont,
+    QFontMetrics,
+    QPainter,
+    QPen,
+)
 from PyQt5.QtWidgets import QSizePolicy, QWidget
+
+
+# A curve given to ``set_curves``: Y values alone (drawn with
+# ``line_color``) or ``(y_values, color)``.
+CurveSpec = Union[Sequence[float], tuple[Sequence[float], Optional[QColor]]]
 
 
 class QtProfilePlot(QWidget):
@@ -147,6 +160,19 @@ class QtProfilePlot(QWidget):
             samples=200,
         )
 
+    Display several curves sharing the same X coordinates (for example
+    the R, G and B channels of a color image)::
+
+        plot.set_curves(
+            x,
+            [(red, QColor("red")), (green, QColor("green"))],
+        )
+
+    Fix the visible part of the axes, independently of the data::
+
+        plot.x_range = (100.0, 200.0)
+        plot.y_range = (0.0, 255.0)
+
     Notes
     -----
     The widget intentionally performs its own drawing rather than using
@@ -154,15 +180,25 @@ class QtProfilePlot(QWidget):
 
     The current implementation uses linear mappings for both axes.
 
-    **Ticks and axis range.** For each axis:
+    **Ticks and axis range.** For each axis, the range is, by order of
+    priority:
 
-    * explicit ticks (a sequence of at least two distinct values) are
-      used as given, and the axis spans ``[min(ticks), max(ticks)]``;
-      data outside this range are clipped to the plot area;
-    * otherwise the axis spans the finite data range and
-      ``grid + 1`` equally spaced ticks are built.
+    * the explicit range (``x_range`` / ``y_range``);
+    * ``[min(ticks), max(ticks)]`` when explicit ticks (a sequence of at
+      least two distinct values) are given;
+    * the finite data range.
+
+    Explicit ticks are used as given (those outside the range are not
+    drawn). Otherwise "nice" ticks (steps of 1, 2, 2.5 or 5 times a
+    power of ten) are built inside the range. Data outside the range
+    are clipped to the plot area.
 
     The major grid lines are drawn at the tick positions.
+
+    **Large profiles.** When a curve has many more samples than the plot
+    has pixels, each pixel column is reduced to the minimum and maximum
+    of its samples before drawing, so the drawing cost depends on the
+    widget size, not on the number of samples.
 
     See Also
     --------
@@ -205,8 +241,14 @@ class QtProfilePlot(QWidget):
         # Data
         # ==============================================================
 
-        self._x: list[float] = []
-        self._y: list[float] = []
+        # Common X coordinates and the curves ``(y, color)`` drawn
+        # against them. ``color=None`` means ``line_color``.
+        self._x = np.empty(0, dtype=np.float64)
+        self._curves: list[tuple[np.ndarray, Optional[QColor]]] = []
+
+        # Whether ``_x`` is strictly increasing (enables the fast
+        # visible-window search and the per-pixel reduction).
+        self._x_sorted = True
 
         # ==============================================================
         # Orientation
@@ -242,7 +284,6 @@ class QtProfilePlot(QWidget):
         self._line_color = palette.highlight().color()
 
         self._grid_color = QColor(210, 210, 210)
-        self._minor_grid_color = QColor(235, 235, 235)
 
         self._axis_color = QColor(80, 80, 80)
         self._text_color = QColor(80, 80, 80)
@@ -255,7 +296,6 @@ class QtProfilePlot(QWidget):
 
         self._border_width = 1
         self._grid_width = 1
-        self._minor_grid_width = 1
         self._axis_width = 1
         self._tick_width = 1
 
@@ -269,8 +309,6 @@ class QtProfilePlot(QWidget):
         self._grid_x = 5
         self._grid_y = 5
 
-        self._minor_grid = 0
-
         # ==============================================================
         # Font
         # ==============================================================
@@ -283,7 +321,6 @@ class QtProfilePlot(QWidget):
         # ==============================================================
 
         self._show_grid = True
-        self._show_minor_grid = False
         self._show_axes = True
         self._show_ticks = True
         self._show_labels = True
@@ -303,6 +340,20 @@ class QtProfilePlot(QWidget):
         # two distinct values (see _resolve_axis).
         self._x_ticks: list[float] | None = None
         self._y_ticks: list[float] | None = None
+
+        # ==============================================================
+        # Explicit ranges and highlighted span
+        # ==============================================================
+
+        # None, or (vmin, vmax) with vmin < vmax.
+        self._x_range: tuple[float, float] | None = None
+        self._y_range: tuple[float, float] | None = None
+
+        # Span of the X axis drawn as a translucent band, for example
+        # the part of the image currently visible in a zoomed viewer.
+        self._highlight_range: tuple[float, float] | None = None
+
+        self._highlight_color = QColor(palette.highlight().color())
 
         # ==============================================================
         # Formatters
@@ -346,19 +397,36 @@ class QtProfilePlot(QWidget):
     @property
     def x(self) -> list[float]:
         """list[float]: Copy of the X coordinates."""
-        return self._x.copy()
+        return self._x.tolist()
 
     @property
     def y(self) -> list[float]:
-        """list[float]: Copy of the Y values."""
-        return self._y.copy()
+        """list[float]: Copy of the Y values of the first curve.
+
+        Empty when no curve is set.
+        """
+        if not self._curves:
+            return []
+
+        return self._curves[0][0].tolist()
+
+    @property
+    def curves(self) -> list[tuple[list[float], Optional[QColor]]]:
+        """list: Copy of the curves as ``(y_values, color)`` pairs.
+
+        ``color`` is ``None`` for curves drawn with ``line_color``.
+        """
+        return [
+            (values.tolist(), None if color is None else QColor(color))
+            for values, color in self._curves
+        ]
 
     def set_data(
         self,
         x: Sequence[float],
         y: Sequence[float],
     ) -> None:
-        """Set the sampled profile data.
+        """Set the sampled profile data (single curve).
 
         Parameters
         ----------
@@ -377,17 +445,74 @@ class QtProfilePlot(QWidget):
         Values are converted to ``float`` before being stored.
         Non-finite values (``NaN``, ``inf``) are allowed: they are
         ignored when computing the automatic range and break the line.
-        """
-        x_values = [float(value) for value in x]
-        y_values = [float(value) for value in y]
 
-        if len(x_values) != len(y_values):
-            raise ValueError(
-                "x and y must contain the same number of values."
+        The curve is drawn with :attr:`line_color`. Equivalent to
+        ``set_curves(x, [y])``.
+        """
+        self.set_curves(x, [y])
+
+    def set_curves(
+        self,
+        x: Sequence[float],
+        curves: Sequence[CurveSpec],
+    ) -> None:
+        """Set several curves sharing the same X coordinates.
+
+        Parameters
+        ----------
+        x : Sequence[float]
+            X coordinates, common to every curve.
+        curves : Sequence
+            Each item is either the Y values of a curve (drawn with
+            :attr:`line_color`) or a ``(y_values, color)`` pair, where
+            ``color`` is anything accepted by ``QColor`` or ``None``.
+            Curves are drawn in order (the last one on top).
+
+        Raises
+        ------
+        ValueError
+            If a curve does not have the same number of values as ``x``.
+
+        Notes
+        -----
+        Values are stored as ``float64`` NumPy arrays. Non-finite values
+        are allowed: they are ignored when computing the automatic range
+        and break the line.
+        """
+        x_values = np.asarray(x, dtype=np.float64).ravel().copy()
+
+        parsed: list[tuple[np.ndarray, Optional[QColor]]] = []
+
+        for curve in curves:
+            if (
+                isinstance(curve, tuple)
+                and len(curve) == 2
+                and (
+                    curve[1] is None
+                    or isinstance(curve[1], (QColor, str, Qt.GlobalColor))
+                )
+            ):
+                values, color = curve
+            else:
+                values, color = curve, None
+
+            y_values = np.asarray(values, dtype=np.float64).ravel().copy()
+
+            if y_values.size != x_values.size:
+                raise ValueError(
+                    "x and y must contain the same number of values."
+                )
+
+            parsed.append(
+                (y_values, None if color is None else QColor(color))
             )
 
         self._x = x_values
-        self._y = y_values
+        self._curves = parsed
+
+        self._x_sorted = bool(
+            x_values.size < 2 or np.all(np.diff(x_values) > 0)
+        )
 
         self.update()
 
@@ -446,9 +571,11 @@ class QtProfilePlot(QWidget):
         """Remove all plotted data.
 
         The widget itself remains visible, but the profile is removed.
+        Ranges, ticks and the highlighted span are kept.
         """
-        self._x.clear()
-        self._y.clear()
+        self._x = np.empty(0, dtype=np.float64)
+        self._curves = []
+        self._x_sorted = True
 
         self.update()
 
@@ -589,16 +716,6 @@ class QtProfilePlot(QWidget):
     @show_grid.setter
     def show_grid(self, value: bool) -> None:
         self._show_grid = bool(value)
-        self.update()
-
-    @property
-    def show_minor_grid(self) -> bool:
-        """bool: Whether minor grid lines are displayed."""
-        return self._show_minor_grid
-
-    @show_minor_grid.setter
-    def show_minor_grid(self, value: bool) -> None:
-        self._show_minor_grid = bool(value)
         self.update()
 
     @property
@@ -765,14 +882,211 @@ class QtProfilePlot(QWidget):
         self.update()
 
     # ==================================================================
+    # Explicit ranges and highlighted span
+    # ==================================================================
+
+    @staticmethod
+    def _parse_range(
+        value: Sequence[float] | None,
+        name: str,
+    ) -> tuple[float, float] | None:
+        """Validate an axis range.
+
+        Parameters
+        ----------
+        value : Sequence[float] or None
+            ``(vmin, vmax)`` or ``None``.
+        name : str
+            Name used in error messages.
+
+        Returns
+        -------
+        tuple of float or None
+            The validated range.
+
+        Raises
+        ------
+        ValueError
+            If the range does not hold two finite values with
+            ``vmin < vmax``.
+        """
+        if value is None:
+            return None
+
+        values = [float(bound) for bound in value]
+
+        if len(values) != 2:
+            raise ValueError(f"{name} must be (vmin, vmax) or None.")
+
+        vmin, vmax = values
+
+        if not (math.isfinite(vmin) and math.isfinite(vmax)):
+            raise ValueError(f"{name} bounds must be finite.")
+
+        if vmin >= vmax:
+            raise ValueError(f"{name} must satisfy vmin < vmax.")
+
+        return vmin, vmax
+
+    @property
+    def x_range(self) -> tuple[float, float] | None:
+        """tuple of float or None: Explicit range of the X axis.
+
+        ``None`` (default): the range comes from the explicit ticks or
+        from the data. Samples outside the range are not drawn.
+        """
+        return self._x_range
+
+    @x_range.setter
+    def x_range(self, value: Sequence[float] | None) -> None:
+        value = self._parse_range(value, "x_range")
+
+        if value != self._x_range:
+            self._x_range = value
+            self.update()
+
+    @property
+    def y_range(self) -> tuple[float, float] | None:
+        """tuple of float or None: Explicit range of the Y axis.
+
+        ``None`` (default): the range comes from the explicit ticks or
+        from the data. Values outside the range are clipped.
+        """
+        return self._y_range
+
+    @y_range.setter
+    def y_range(self, value: Sequence[float] | None) -> None:
+        value = self._parse_range(value, "y_range")
+
+        if value != self._y_range:
+            self._y_range = value
+            self.update()
+
+    @property
+    def highlight_range(self) -> tuple[float, float] | None:
+        """tuple of float or None: Highlighted span of the X axis.
+
+        The span is drawn as a translucent band with a border, behind
+        the curves. ``None`` (default) hides it. Typical use: show the
+        part of an image visible in a zoomed viewer.
+        """
+        return self._highlight_range
+
+    @highlight_range.setter
+    def highlight_range(self, value: Sequence[float] | None) -> None:
+        value = self._parse_range(value, "highlight_range")
+
+        if value != self._highlight_range:
+            self._highlight_range = value
+            self.update()
+
+    highlight_color = _color_property(
+        "highlight_color"
+    )
+
+    def plot_rect(self) -> QRect:
+        """Return the plotting area in widget coordinates.
+
+        Returns
+        -------
+        QRect
+            Rectangle whose left / right (or top / bottom in
+            ``vertical`` mode) edges correspond exactly to the minimum
+            and maximum of the X axis. Invalid (empty) when the widget
+            is too small.
+
+        Notes
+        -----
+        The X value ``x_min`` is drawn at ``rect.left()`` (``top()`` in
+        ``vertical`` mode) and ``x_max`` at ``left() + width()``
+        (``top() + height()``). This lets a host align the X axis with
+        another widget, for example an image viewer.
+        """
+        left = self._margin_left
+        top = self._margin_top
+        right = self.width() - self._margin_right
+        bottom = self.height() - self._margin_bottom
+
+        if right <= left or bottom <= top:
+            return QRect()
+
+        return QRect(left, top, right - left, bottom - top)
+
+    # ==================================================================
     # Ticks and range
     # ==================================================================
 
     @staticmethod
+    def nice_ticks(
+        vmin: float,
+        vmax: float,
+        count: int = 5,
+    ) -> list[float]:
+        """Return "nice" tick positions inside a range.
+
+        Parameters
+        ----------
+        vmin, vmax : float
+            Range, with ``vmin < vmax``.
+        count : int, default=5
+            Approximate number of intervals.
+
+        Returns
+        -------
+        list of float
+            Multiples of a step of ``1``, ``2``, ``2.5`` or ``5`` times a
+            power of ten, inside ``[vmin, vmax]``.
+
+        Examples
+        --------
+        >>> QtProfilePlot.nice_ticks(0, 255)
+        [0.0, 50.0, 100.0, 150.0, 200.0, 250.0]
+        """
+        if not (math.isfinite(vmin) and math.isfinite(vmax)) or vmax <= vmin:
+            return []
+
+        count = max(int(count), 1)
+
+        raw = (vmax - vmin) / count
+        magnitude = 10.0 ** math.floor(math.log10(raw))
+
+        # Step whose number of intervals is the closest to ``count``
+        # (the larger step on a tie).
+        candidates = [
+            factor * magnitude
+            for factor in (10.0, 5.0, 2.5, 2.0, 1.0)
+        ]
+
+        span = vmax - vmin
+
+        step = min(
+            candidates,
+            key=lambda candidate: abs(span / candidate - count),
+        )
+
+        first = math.ceil(vmin / step - 1e-9)
+        last = math.floor(vmax / step + 1e-9)
+
+        ticks = []
+
+        for index in range(first, last + 1):
+            value = index * step
+
+            # Remove floating-point noise (0.30000000000000004).
+            value = round(value, 12 - int(math.floor(math.log10(step))))
+
+            ticks.append(0.0 if value == 0 else value)
+
+        return ticks
+
+    @classmethod
     def _resolve_axis(
+        cls,
         ticks: list[float] | None,
-        values: Sequence[float],
+        values: Sequence[float] | np.ndarray,
         intervals: int,
+        explicit_range: tuple[float, float] | None = None,
+        fits: Callable[[list[float]], bool] | None = None,
     ) -> tuple[list[float], float, float]:
         """Return the ticks and the range of one axis.
 
@@ -780,10 +1094,16 @@ class QtProfilePlot(QWidget):
         ----------
         ticks : list of float or None
             Explicit ticks.
-        values : Sequence[float]
+        values : array-like
             Data values along the axis.
         intervals : int
-            Number of intervals of the automatic ticks.
+            Approximate number of intervals of the automatic ticks.
+        explicit_range : tuple of float, optional
+            Explicit ``(vmin, vmax)`` range.
+        fits : callable, optional
+            Returns whether automatic ticks fit in the widget (labels
+            not overlapping). The number of intervals is reduced until
+            it does.
 
         Returns
         -------
@@ -799,40 +1119,56 @@ class QtProfilePlot(QWidget):
 
         Notes
         -----
-        - Explicit ticks with at least two distinct values: used as
-          given, the range is ``[min(ticks), max(ticks)]``.
-        - Otherwise: the range is the finite data range (widened by
-          ``0.5`` on each side when constant, ``[0, 1]`` without
-          finite value) and ``intervals + 1`` equally spaced ticks are
-          built.
+        - Range: ``explicit_range``, else ``[min(ticks), max(ticks)]``
+          for explicit ticks with at least two distinct values, else the
+          finite data range (widened by ``0.5`` on each side when
+          constant, ``[0, 1]`` without finite value).
+        - Ticks: the explicit ticks, else nice ticks inside the range.
         """
+        explicit = None
+
         if ticks is not None and len(ticks) >= 2:
             ordered = sorted(ticks)
 
             if ordered[0] < ordered[-1]:
-                return ordered, ordered[0], ordered[-1]
+                explicit = ordered
+
+        if explicit_range is not None:
+            vmin, vmax = explicit_range
+
+        elif explicit is not None:
+            return explicit, explicit[0], explicit[-1]
+
+        else:
+            array = np.asarray(values, dtype=np.float64)
+            finite = array[np.isfinite(array)]
+
+            if finite.size:
+                vmin = float(finite.min())
+                vmax = float(finite.max())
+            else:
+                vmin, vmax = 0.0, 1.0
+
+            if vmin == vmax:
+                vmin -= 0.5
+                vmax += 0.5
+
+        if explicit is not None:
+            return explicit, vmin, vmax
 
         if intervals <= 0:
             raise ValueError(
                 "The number of grid intervals must be greater than zero."
             )
 
-        finite = [value for value in values if math.isfinite(value)]
+        built = cls.nice_ticks(vmin, vmax, intervals)
 
-        if finite:
-            vmin = min(finite)
-            vmax = max(finite)
-        else:
-            vmin, vmax = 0.0, 1.0
+        if fits is not None:
+            for count in range(intervals - 1, 0, -1):
+                if fits(built):
+                    break
 
-        if vmin == vmax:
-            vmin -= 0.5
-            vmax += 0.5
-
-        step = (vmax - vmin) / intervals
-
-        built = [vmin + index * step for index in range(intervals)]
-        built.append(vmax)
+                built = cls.nice_ticks(vmin, vmax, count)
 
         return built, vmin, vmax
 
@@ -894,19 +1230,38 @@ class QtProfilePlot(QWidget):
             bottom,
         )
 
-        if len(self._x) < 2:
+        if self._x.size < 2 or not self._curves:
             return
+
+        horizontal = self._orientation == self.HORIZONTAL
 
         x_ticks, x_min, x_max = self._resolve_axis(
             self._x_ticks,
             self._x,
             self._grid_x,
+            self._x_range,
+            self._labels_fit(
+                self._x_formatter,
+                (right - left) if horizontal else (bottom - top),
+                along_width=horizontal,
+            ),
         )
+
+        if self._y_range is None and self._y_ticks is None:
+            y_values = self._visible_y_values(x_min, x_max)
+        else:
+            y_values = np.empty(0)
 
         y_ticks, y_min, y_max = self._resolve_axis(
             self._y_ticks,
-            self._y,
+            y_values,
             self._grid_y,
+            self._y_range,
+            self._labels_fit(
+                self._y_formatter,
+                (bottom - top) if horizontal else (right - left),
+                along_width=not horizontal,
+            ),
         )
 
         self._grid(
@@ -921,6 +1276,16 @@ class QtProfilePlot(QWidget):
             y_max,
             x_ticks,
             y_ticks,
+        )
+
+        self._highlight(
+            painter,
+            left,
+            top,
+            right,
+            bottom,
+            x_min,
+            x_max,
         )
 
         self._line(
@@ -948,6 +1313,43 @@ class QtProfilePlot(QWidget):
             x_ticks,
             y_ticks,
         )
+
+    def _labels_fit(
+        self,
+        formatter: Callable[[float], str],
+        length: int,
+        along_width: bool,
+    ) -> Callable[[list[float]], bool]:
+        """Return a test telling whether tick labels fit along an axis.
+
+        Parameters
+        ----------
+        formatter : callable
+            Label formatter of the axis.
+        length : int
+            Length of the axis in pixels.
+        along_width : bool
+            ``True`` if the axis is horizontal on screen (labels side by
+            side: their width matters), ``False`` if it is vertical
+            (their height matters).
+        """
+        metrics = QFontMetrics(self._font)
+
+        def fits(ticks: list[float]) -> bool:
+            if len(ticks) < 2:
+                return True
+
+            if along_width:
+                size = max(
+                    metrics.horizontalAdvance(formatter(tick))
+                    for tick in ticks
+                ) + 10
+            else:
+                size = metrics.height() + 4
+
+            return len(ticks) * size <= length
+
+        return fits
 
     # ==================================================================
     # Coordinate mapping
@@ -1060,35 +1462,10 @@ class QtProfilePlot(QWidget):
         x_ticks: Sequence[float],
         y_ticks: Sequence[float],
     ) -> None:
-        """Draw the minor and major grid.
+        """Draw the grid lines at the tick positions.
 
-        The minor grid is made of equally spaced lines. The major grid
-        lines are drawn at the tick positions, so they always match the
-        ticks and labels.
+        The grid lines always match the ticks and labels.
         """
-        if self._show_minor_grid and self._minor_grid > 0:
-            self._draw_vertical_grid(
-                painter,
-                left,
-                right,
-                top,
-                bottom,
-                self._minor_grid,
-                self._minor_grid_color,
-                self._minor_grid_width,
-            )
-
-            self._draw_horizontal_grid(
-                painter,
-                left,
-                right,
-                top,
-                bottom,
-                self._minor_grid,
-                self._minor_grid_color,
-                self._minor_grid_width,
-            )
-
         if not self._show_grid:
             return
 
@@ -1127,119 +1504,142 @@ class QtProfilePlot(QWidget):
             else:
                 painter.drawLine(position, top, position, bottom)
 
-    @staticmethod
-    def _draw_vertical_grid(
+    # ==================================================================
+    # Highlighted span
+    # ==================================================================
+
+    def _highlight(
+        self,
         painter: QPainter,
         left: int,
-        right: int,
         top: int,
-        bottom: int,
-        line_count: int,
-        color: QColor,
-        width: int,
-    ) -> None:
-        """Draw equally spaced vertical grid lines.
-
-        Parameters
-        ----------
-        painter : QPainter
-            Painter used for rendering.
-        left, right, top, bottom : int
-            Plot boundaries.
-        line_count : int
-            Number of intervals.
-        color : QColor
-            Grid line color.
-        width : int
-            Grid line width.
-
-        Raises
-        ------
-        ValueError
-            If ``line_count <= 0``.
-        """
-        if line_count <= 0:
-            raise ValueError(
-                "line_count must be greater than zero."
-            )
-
-        painter.setPen(
-            QPen(color, width)
-        )
-
-        plot_width = right - left
-
-        for index in range(line_count + 1):
-            x = round(
-                left
-                + index * plot_width / line_count
-            )
-
-            painter.drawLine(
-                x,
-                top,
-                x,
-                bottom,
-            )
-
-    @staticmethod
-    def _draw_horizontal_grid(
-        painter: QPainter,
-        left: int,
         right: int,
-        top: int,
         bottom: int,
-        line_count: int,
-        color: QColor,
-        width: int,
+        x_min: float,
+        x_max: float,
     ) -> None:
-        """Draw equally spaced horizontal grid lines.
+        """Draw the highlighted X span as a translucent band."""
+        if self._highlight_range is None or x_max <= x_min:
+            return
 
-        Parameters
-        ----------
-        painter : QPainter
-            Painter used for rendering.
-        left, right, top, bottom : int
-            Plot boundaries.
-        line_count : int
-            Number of intervals.
-        color : QColor
-            Grid line color.
-        width : int
-            Grid line width.
+        start = max(self._highlight_range[0], x_min)
+        end = min(self._highlight_range[1], x_max)
 
-        Raises
-        ------
-        ValueError
-            If ``line_count <= 0``.
-        """
-        if line_count <= 0:
-            raise ValueError(
-                "line_count must be greater than zero."
-            )
+        if end <= start:
+            return
 
-        painter.setPen(
-            QPen(color, width)
-        )
+        a = self._map_x(start, left, right, top, bottom, x_min, x_max)
+        b = self._map_x(end, left, right, top, bottom, x_min, x_max)
 
-        plot_height = bottom - top
+        if self._orientation == self.HORIZONTAL:
+            rect = QRectF(a, top, b - a, bottom - top)
+        else:
+            rect = QRectF(left, a, right - left, b - a)
 
-        for index in range(line_count + 1):
-            y = round(
-                bottom
-                - index * plot_height / line_count
-            )
+        fill = QColor(self._highlight_color)
+        fill.setAlpha(45)
 
-            painter.drawLine(
-                left,
-                y,
-                right,
-                y,
-            )
+        border = QColor(self._highlight_color)
+        border.setAlpha(200)
+
+        painter.save()
+        painter.setPen(QPen(border, 1))
+        painter.setBrush(fill)
+        painter.drawRect(rect)
+        painter.restore()
 
     # ==================================================================
     # Profile line
     # ==================================================================
+
+    def _visible_slice(
+        self,
+        x_min: float,
+        x_max: float,
+    ) -> slice:
+        """Return the samples to draw for an X range.
+
+        One extra sample is kept on each side so that the line reaches
+        the plot borders. All samples are kept when ``x`` is not
+        strictly increasing.
+        """
+        if not self._x_sorted:
+            return slice(None)
+
+        start = int(np.searchsorted(self._x, x_min, side="left")) - 1
+        stop = int(np.searchsorted(self._x, x_max, side="right")) + 1
+
+        return slice(max(start, 0), min(stop, self._x.size))
+
+    def _visible_y_values(
+        self,
+        x_min: float,
+        x_max: float,
+    ) -> np.ndarray:
+        """Return the Y values of every curve inside ``[x_min, x_max]``.
+
+        Used for the automatic Y range, so that it follows the visible
+        part of the curves when ``x_range`` is set.
+        """
+        if not self._curves:
+            return np.empty(0)
+
+        if self._x_sorted:
+            start = int(np.searchsorted(self._x, x_min, side="left"))
+            stop = int(np.searchsorted(self._x, x_max, side="right"))
+            window = slice(start, stop)
+        else:
+            window = (self._x >= x_min) & (self._x <= x_max)
+
+        return np.concatenate(
+            [values[window] for values, _ in self._curves]
+        )
+
+    @staticmethod
+    def _reduce_per_pixel(
+        x: np.ndarray,
+        y: np.ndarray,
+        x_min: float,
+        x_max: float,
+        pixels: int,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Reduce a dense curve to a min / max pair per pixel column.
+
+        Parameters
+        ----------
+        x, y : numpy.ndarray
+            Samples, ``x`` strictly increasing.
+        x_min, x_max : float
+            X axis range.
+        pixels : int
+            Number of pixel columns along the X axis.
+
+        Returns
+        -------
+        x, y : numpy.ndarray
+            Reduced samples (two per non-empty column). Columns without
+            finite value give ``NaN`` and break the line.
+        """
+        columns = np.floor(
+            (x - x_min) / (x_max - x_min) * pixels
+        ).astype(np.int64)
+
+        starts = np.flatnonzero(
+            np.r_[True, columns[1:] != columns[:-1]]
+        )
+
+        with np.errstate(invalid="ignore"):
+            lows = np.fmin.reduceat(y, starts)
+            highs = np.fmax.reduceat(y, starts)
+
+        # x of the column: mean of its first and last samples.
+        ends = np.r_[starts[1:], x.size] - 1
+        centers = 0.5 * (x[starts] + x[ends])
+
+        reduced_x = np.repeat(centers, 2)
+        reduced_y = np.column_stack((lows, highs)).ravel()
+
+        return reduced_x, reduced_y
 
     def _line(
         self,
@@ -1253,7 +1653,7 @@ class QtProfilePlot(QWidget):
         y_min: float,
         y_max: float,
     ) -> None:
-        """Draw the sampled profile.
+        """Draw every curve.
 
         Parameters
         ----------
@@ -1268,9 +1668,10 @@ class QtProfilePlot(QWidget):
 
         Notes
         -----
-        The line is clipped to the plot area, so values outside an
-        explicit tick range do not overflow on the labels. Non-finite
-        samples break the line.
+        The lines are clipped to the plot area, so values outside the Y
+        range do not overflow on the labels. Non-finite samples break
+        the line. Only the samples inside the X range are drawn, and
+        dense curves are reduced to a min / max pair per pixel column.
         """
         if x_max <= x_min or y_max <= y_min:
             return
@@ -1284,46 +1685,74 @@ class QtProfilePlot(QWidget):
             bottom - top,
         )
 
-        painter.setPen(
-            QPen(
-                self._line_color,
-                self._line_width,
-            )
-        )
-
         horizontal = self._orientation == self.HORIZONTAL
 
-        previous: tuple[int, int] | None = None
+        pixels = (right - left) if horizontal else (bottom - top)
 
-        for x_value, y_value in zip(
-            self._x,
-            self._y,
-        ):
-            if not (math.isfinite(x_value) and math.isfinite(y_value)):
-                previous = None
-                continue
+        window = self._visible_slice(x_min, x_max)
+        x_visible = self._x[window]
 
-            along_x = self._map_x(
-                x_value, left, right, top, bottom, x_min, x_max
-            )
-            along_y = self._map_y(
-                y_value, left, right, top, bottom, y_min, y_max
-            )
+        for values, color in self._curves:
+            x_values = x_visible
+            y_values = values[window]
 
-            if horizontal:
-                point = (round(along_x), round(along_y))
-            else:
-                point = (round(along_y), round(along_x))
-
-            if previous is not None:
-                painter.drawLine(
-                    previous[0],
-                    previous[1],
-                    point[0],
-                    point[1],
+            if self._x_sorted and x_values.size > 4 * pixels > 0:
+                x_values, y_values = self._reduce_per_pixel(
+                    x_values,
+                    y_values,
+                    x_min,
+                    x_max,
+                    pixels,
                 )
 
-            previous = point
+            along_x = self._map_x(
+                x_values, left, right, top, bottom, x_min, x_max
+            )
+            along_y = self._map_y(
+                y_values, left, right, top, bottom, y_min, y_max
+            )
+
+            # Keep the coordinates in a range Qt handles safely.
+            along_x = np.clip(along_x, -1e6, 1e6)
+            along_y = np.clip(along_y, -1e6, 1e6)
+
+            if horizontal:
+                screen_x, screen_y = along_x, along_y
+            else:
+                screen_x, screen_y = along_y, along_x
+
+            painter.setPen(
+                QPen(
+                    self._line_color if color is None else color,
+                    self._line_width,
+                )
+            )
+
+            finite = np.isfinite(screen_x) & np.isfinite(screen_y)
+
+            # Runs of consecutive finite samples.
+            edges = np.flatnonzero(
+                np.diff(np.r_[0, finite.astype(np.int8), 0])
+            )
+
+            # Independent segments: Qt strokes a wide self-intersecting
+            # polyline (noisy profile) orders of magnitude slower.
+            segments: list[QLineF] = []
+
+            for start, stop in zip(edges[0::2], edges[1::2]):
+                if stop - start < 2:
+                    continue
+
+                xs = screen_x[start:stop].tolist()
+                ys = screen_y[start:stop].tolist()
+
+                segments.extend(
+                    QLineF(x0, y0, x1, y1)
+                    for x0, y0, x1, y1 in zip(xs, ys, xs[1:], ys[1:])
+                )
+
+            if segments:
+                painter.drawLines(segments)
 
         painter.restore()
 

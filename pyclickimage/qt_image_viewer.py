@@ -39,19 +39,14 @@ class QtImageViewer(QtWidgets.QGraphicsView):
     - cross, rectangle and ellipse markers;
     - rectangular region selection by mouse dragging.
 
-    Image coordinates are expressed in the coordinate system of the
-    displayed pixmap. When ``half_shift`` is enabled, coordinates are
-    shifted by ``-0.5`` so that the center of the first pixel corresponds
-    to ``(0, 0)``.
+    Image coordinates follow the pixel-center convention: the center of
+    pixel ``(column i, row j)`` has coordinates ``(i, j)``, and the pixel
+    covers ``[i - 0.5, i + 0.5] x [j - 0.5, j + 0.5]``.
 
     Parameters
     ----------
     parent : QWidget, optional
         Parent Qt widget.
-    half_shift : bool, default=True
-        If ``True``, pixel centers are represented using coordinates
-        ``(0, 0)`` for the first pixel. If ``False``, coordinates refer
-        to pixel corners.
 
     Signals
     -------
@@ -159,15 +154,21 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         height : float
             Height of the selected rectangle in image coordinates.
 
+    view_changed : pyqtSignal()
+        Emitted when the visible part of the image changes: zoom, pan,
+        resize, :meth:`reset_view` and :meth:`set_image`. Use
+        :meth:`map_viewport_to_image` or :meth:`visible_image_rect` to
+        get the new visible area.
+
     Notes
     -----
     All ``x`` and ``y`` coordinates are expressed in image coordinates,
     not widget or scene coordinates.
 
-    When ``half_shift=True``, the center of the first pixel has coordinates
-    ``(0, 0)``. When ``half_shift=False``, coordinates correspond directly
-    to the image coordinate system used by the underlying
-    ``QGraphicsPixmapItem``.
+    The center of the first pixel has coordinates ``(0, 0)``: integer
+    coordinates are pixel centers. In the scene, the pixmap covers
+    ``[0, width] x [0, height]``, so image coordinates are scene
+    coordinates minus ``0.5``.
 
     For selection signals, ``x`` and ``y`` always identify the top-left
     corner of the normalized rectangle, regardless of the direction in
@@ -212,10 +213,11 @@ class QtImageViewer(QtWidgets.QGraphicsView):
 
     rectangle_selected = QtCore.pyqtSignal(float, float, float, float)
 
+    view_changed = QtCore.pyqtSignal()
+
     def __init__(
         self,
         parent: QtWidgets.QWidget | None = None,
-        half_shift: bool = True,
     ) -> None:
         """Initialize the image viewer.
 
@@ -223,8 +225,6 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         ----------
         parent : QWidget, optional
             Parent Qt widget.
-        half_shift : bool, default=True
-            Whether image coordinates are shifted by half a pixel.
         """
         super().__init__(parent)
 
@@ -252,7 +252,6 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         self._max_zoom = 100
         self._min_zoom = -50
 
-        self._half_shift = bool(half_shift)
         self.auto_marker = True
 
         self._crosshair_color = QtGui.QColor(255, 0, 0)
@@ -260,6 +259,10 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         self._cross_v = QtWidgets.QGraphicsLineItem()
 
         self._selection_item: Optional[QtWidgets.QGraphicsRectItem] = None
+
+        # Persistent region overlay, see set_region.
+        self._region_item: Optional[QtWidgets.QGraphicsRectItem] = None
+
         self._markers: List[QtWidgets.QGraphicsItem] = []
 
         self._coord_label = QtWidgets.QLabel(self)
@@ -285,60 +288,64 @@ class QtImageViewer(QtWidgets.QGraphicsView):
 
         self._create_crosshair()
 
-    @property
-    def half_shift(self) -> bool:
-        """Whether image coordinates use half-pixel shifting.
+        # Panning and zooming move the scroll bars; the range changes
+        # when the zoom or the widget size changes.
+        for bar in (self.horizontalScrollBar(), self.verticalScrollBar()):
+            bar.valueChanged.connect(self._emit_view_changed)
+            bar.rangeChanged.connect(self._emit_view_changed)
 
-        Returns
-        -------
-        bool
-            ``True`` when the first pixel center corresponds to
-            ``(0, 0)``.
-        """
-        return self._half_shift
+    def _emit_view_changed(self, *_) -> None:
+        """Emit :attr:`view_changed`."""
+        self.view_changed.emit()
 
-    @half_shift.setter
-    def half_shift(self, value: bool) -> None:
-        """Set the image-coordinate convention.
-
-        Parameters
-        ----------
-        value : bool
-            If ``True``, subtract ``0.5`` from scene coordinates when
-            converting them to image coordinates.
-        """
-        self._half_shift = bool(value)
-
-    @property
-    def crosshair_color(self) -> QtGui.QColor:
-        """Color used to draw the crosshair.
-
-        Returns
-        -------
-        QColor
-            Current crosshair color.
-        """
-        return QtGui.QColor(self._crosshair_color)
-
-    @crosshair_color.setter
-    def crosshair_color(
+    def map_viewport_to_image(
         self,
-        color: QtGui.QColor,
-    ) -> None:
-        """Set the crosshair color.
+        x: float,
+        y: float,
+    ) -> Tuple[float, float]:
+        """Convert a viewport position to image coordinates.
 
         Parameters
         ----------
-        color : QColor
-            New crosshair color.
+        x, y : float
+            Position in viewport coordinates (``self.viewport()``),
+            sub-pixel positions allowed.
+
+        Returns
+        -------
+        tuple of float
+            Image coordinates (same convention as the mouse signals).
+            The position may be outside the image.
         """
-        self._crosshair_color = QtGui.QColor(color)
+        inverse, _ = self.viewportTransform().inverted()
+        point = inverse.map(QtCore.QPointF(x, y))
 
-        pen = QtGui.QPen(self._crosshair_color)
-        pen.setWidthF(0)
+        return self._scene_to_image(point)
 
-        self._cross_h.setPen(pen)
-        self._cross_v.setPen(pen)
+    def visible_image_rect(
+        self,
+    ) -> Optional[Tuple[float, float, float, float]]:
+        """Return the visible area in image coordinates.
+
+        Returns
+        -------
+        tuple of float or None
+            ``(x_min, y_min, x_max, y_max)`` of the viewport in image
+            coordinates (may extend beyond the image when it does not
+            fill the viewport), or ``None`` without image.
+        """
+        if self._pixmap_item is None:
+            return None
+
+        rect = self.viewport().rect()
+
+        x_min, y_min = self.map_viewport_to_image(0, 0)
+        x_max, y_max = self.map_viewport_to_image(
+            rect.width(),
+            rect.height(),
+        )
+
+        return x_min, y_min, x_max, y_max
 
     def load_image(self, path: str) -> None:
         """Load an image from a file.
@@ -413,6 +420,7 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         self._create_crosshair()
 
         self._selection_item = None
+        self._region_item = None
         self._markers.clear()
 
         self.setSceneRect(
@@ -427,6 +435,8 @@ class QtImageViewer(QtWidgets.QGraphicsView):
 
         self._zoom = 0
 
+        self.view_changed.emit()
+
     def clear_image(self) -> None:
         """Remove the displayed image, markers and selection.
 
@@ -437,6 +447,7 @@ class QtImageViewer(QtWidgets.QGraphicsView):
 
         self._pixmap_item = None
         self._selection_item = None
+        self._region_item = None
         self._markers.clear()
 
         self._inside = False
@@ -474,15 +485,18 @@ class QtImageViewer(QtWidgets.QGraphicsView):
     ) -> None:
         """Set the crosshair color.
 
-        Method equivalent of the :attr:`crosshair_color` setter, kept
-        for symmetry with :meth:`get_crosshair_color`.
-
         Parameters
         ----------
         color : QColor
             New crosshair color.
         """
-        self.crosshair_color = color
+        self._crosshair_color = QtGui.QColor(color)
+
+        pen = QtGui.QPen(self._crosshair_color)
+        pen.setWidthF(0)
+
+        self._cross_h.setPen(pen)
+        self._cross_v.setPen(pen)
 
     def get_crosshair_color(self) -> QtGui.QColor:
         """Return the current crosshair color.
@@ -534,18 +548,16 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         self,
         point: QtCore.QPointF,
     ) -> Tuple[float, float]:
-        """Convert scene coordinates to image coordinates."""
-        shift = 0.5 if self._half_shift else 0.0
-        return point.x() - shift, point.y() - shift
+        """Convert scene coordinates to image coordinates (pixel centers)."""
+        return point.x() - 0.5, point.y() - 0.5
 
     def _image_to_scene(
         self,
         x: float,
         y: float,
     ) -> QtCore.QPointF:
-        """Convert image coordinates to scene coordinates."""
-        shift = 0.5 if self._half_shift else 0.0
-        return QtCore.QPointF(x + shift, y + shift)
+        """Convert image coordinates (pixel centers) to scene coordinates."""
+        return QtCore.QPointF(x + 0.5, y + 0.5)
 
     def _inside_image(self, point: QtCore.QPointF) -> bool:
         """Return whether a scene position is inside the image."""
@@ -588,7 +600,6 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         """Convert a scene rectangle to image coordinates."""
         x, y = self._scene_to_image(rect.topLeft())
 
-        shift = 0.5 if self._half_shift else 0.0
         return (
             x,
             y,
@@ -803,9 +814,7 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         """Update and emit the current selection rectangle."""
         rect = self._selection_rect(current)
 
-        if not self._selecting:
-            self._selecting = True
-            x, y, _, _ = self._rect_to_image(rect)
+        self._selecting = True
 
         if self._selection_item is None:
             pen = QtGui.QPen(QtGui.QColor(255, 255, 0))
@@ -847,6 +856,53 @@ class QtImageViewer(QtWidgets.QGraphicsView):
         if self._selection_item is not None:
             self._scene.removeItem(self._selection_item)
             self._selection_item = None
+
+    def set_region(
+        self,
+        x: float,
+        y: float,
+        width: float,
+        height: float,
+    ) -> None:
+        """Show a persistent region rectangle on the image.
+
+        Unlike the temporary right-drag selection, the region stays
+        displayed until :meth:`clear_region` (or a new image without
+        ``reset_view=False``). Typical use: show the area analyzed by a
+        histogram.
+
+        Parameters
+        ----------
+        x, y : float
+            Image coordinates of the top-left corner (same convention as
+            :attr:`rectangle_selected`).
+        width, height : float
+            Size of the region in pixels.
+        """
+        if self._pixmap_item is None:
+            return
+
+        if self._region_item is None:
+            pen = QtGui.QPen(QtGui.QColor(255, 200, 0))
+            pen.setCosmetic(True)
+            pen.setWidthF(1.5)
+            pen.setStyle(QtCore.Qt.DashLine)
+
+            self._region_item = QtWidgets.QGraphicsRectItem()
+            self._region_item.setPen(pen)
+            self._region_item.setZValue(1)
+            self._scene.addItem(self._region_item)
+
+        corner = self._image_to_scene(x, y)
+        self._region_item.setRect(
+            QtCore.QRectF(corner.x(), corner.y(), width, height)
+        )
+
+    def clear_region(self) -> None:
+        """Remove the region rectangle shown by :meth:`set_region`."""
+        if self._region_item is not None:
+            self._scene.removeItem(self._region_item)
+            self._region_item = None
 
     def draw_cross(
         self,
@@ -970,6 +1026,8 @@ class QtImageViewer(QtWidgets.QGraphicsView):
             QtCore.Qt.KeepAspectRatio,
         )
 
+        self.view_changed.emit()
+
     def wheelEvent(self, event: QtGui.QWheelEvent) -> None:
         """Zoom around the mouse position.
 
@@ -990,6 +1048,8 @@ class QtImageViewer(QtWidgets.QGraphicsView):
             self.scale(1 / 1.1, 1 / 1.1)
             self._zoom -= 1
 
+        self.view_changed.emit()
+
     def resizeEvent(
         self,
         event: QtGui.QResizeEvent,
@@ -1005,3 +1065,5 @@ class QtImageViewer(QtWidgets.QGraphicsView):
                 self._pixmap_item,
                 QtCore.Qt.KeepAspectRatio,
             )
+
+        self.view_changed.emit()

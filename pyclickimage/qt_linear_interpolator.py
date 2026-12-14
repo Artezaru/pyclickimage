@@ -22,9 +22,11 @@ from typing import Callable, Iterable
 
 import numpy as np
 
-from PyQt5.QtCore import QPointF, Qt, pyqtSignal
+from PyQt5.QtCore import QPointF, QRectF, Qt, pyqtSignal
 from PyQt5.QtGui import QBrush, QColor, QFont, QPainter, QPen
 from PyQt5.QtWidgets import QSizePolicy, QWidget
+
+from .qt_profile_plot import QtProfilePlot
 
 
 def interpolate(
@@ -114,7 +116,10 @@ class QtLinearInterpolator(QWidget):
     - configurable X and Y axis titles;
     - configurable value formatters for both axes;
     - configurable colors, fonts and line widths;
-    - configurable margins around the plotting area.
+    - configurable margins around the plotting area;
+    - an optional background histogram of the input values
+      (:meth:`set_background_histogram`), to place the nodes where the
+      data are.
 
     End nodes are always present and cannot be removed. Interior nodes can
     be created with a left-button double click, moved by dragging and
@@ -252,6 +257,11 @@ class QtLinearInterpolator(QWidget):
 
         # Background of the mouse-coordinate box.
         self._coordinate_background_color = QColor(255, 255, 255, 220)
+
+        # Background histogram: (counts, edges) or None, and its color
+        # (drawn translucent).
+        self._background_histogram: tuple[np.ndarray, np.ndarray] | None = None
+        self._histogram_color = self.palette().highlight().color()
 
         # Line widths
         self._border_width = 1
@@ -1017,93 +1027,81 @@ class QtLinearInterpolator(QWidget):
     # Appearance - axis formatters
     # ==================================================================
 
-    @property
-    def x_ticks(self) -> tuple[float, ...] | None:
-        """X-axis tick positions.
+    @staticmethod
+    def _parse_ticks(
+        ticks: Iterable[float] | None,
+        low: float,
+        high: float,
+        name: str,
+    ) -> np.ndarray | None:
+        """Validate explicit tick positions.
+
+        Parameters
+        ----------
+        ticks : iterable of float or None
+            Tick positions, or ``None`` for automatic ticks.
+        low, high : float
+            Bounds the ticks must lie within.
+        name : str
+            Axis name used in error messages.
 
         Returns
         -------
-        tuple of float or None
-            Explicit x-axis tick values. If ``None``, ticks are generated
-            automatically from ``xmin``, ``xmax`` and ``grid_x``.
+        numpy.ndarray or None
+            The ticks as a float array.
+
+        Raises
+        ------
+        ValueError
+            If the ticks are empty, not finite, not strictly increasing
+            or outside ``[low, high]``.
+        """
+        if ticks is None:
+            return None
+
+        ticks = np.asarray(list(ticks), dtype=float)
+
+        if ticks.ndim != 1 or len(ticks) == 0:
+            raise ValueError(f"{name} ticks must be a non-empty 1D sequence.")
+
+        if np.any(~np.isfinite(ticks)):
+            raise ValueError(f"{name} ticks must contain finite values.")
+
+        if np.any(np.diff(ticks) <= 0):
+            raise ValueError(f"{name} ticks must be strictly increasing.")
+
+        if np.any(ticks < low) or np.any(ticks > high):
+            raise ValueError(f"{name} ticks must lie within the domain.")
+
+        return ticks
+
+    @property
+    def x_ticks(self) -> tuple[float, ...] | None:
+        """tuple of float or None: Explicit X tick positions.
+
+        ``None`` (default): "nice" ticks (steps of 1, 2, 2.5 or 5 times a
+        power of ten) are built inside the visible X range. Explicit
+        ticks must be strictly increasing and lie within
+        ``[xmin, xmax]``; they are reset when the domain changes.
         """
         return None if self._x_ticks is None else tuple(self._x_ticks)
 
-
-    def set_x_ticks(self, ticks: Iterable[float] | None) -> None:
-        """Set explicit x-axis tick positions.
-
-        Parameters
-        ----------
-        ticks : iterable of float or None
-            Tick values in data coordinates. Values must lie within
-            ``[xmin, xmax]``. If ``None``, x-axis ticks are generated
-            automatically.
-        """
-        if ticks is None:
-            self._x_ticks = None
-        else:
-            ticks = np.asarray(list(ticks), dtype=float)
-
-            if ticks.ndim != 1 or len(ticks) == 0:
-                raise ValueError("x ticks must be a non-empty 1D sequence.")
-
-            if np.any(~np.isfinite(ticks)):
-                raise ValueError("x ticks must contain finite values.")
-
-            if np.any(np.diff(ticks) <= 0):
-                raise ValueError("x ticks must be strictly increasing.")
-
-            if np.any(ticks < self._xmin) or np.any(ticks > self._xmax):
-                raise ValueError("x ticks must lie within [xmin, xmax].")
-
-            self._x_ticks = ticks
-
+    @x_ticks.setter
+    def x_ticks(self, ticks: Iterable[float] | None) -> None:
+        self._x_ticks = self._parse_ticks(ticks, self._xmin, self._xmax, "x")
         self.update()
-
 
     @property
     def y_ticks(self) -> tuple[float, ...] | None:
-        """Y-axis tick positions.
+        """tuple of float or None: Explicit Y tick positions.
 
-        Returns
-        -------
-        tuple of float or None
-            Explicit y-axis tick values. If ``None``, ticks are generated
-            automatically from ``ymin``, ``ymax`` and ``grid_y``.
+        Same rules as :attr:`x_ticks`, within ``[ymin, ymax]``.
         """
         return None if self._y_ticks is None else tuple(self._y_ticks)
 
-
-    def set_y_ticks(self, ticks: Iterable[float] | None) -> None:
-        """Set explicit y-axis tick positions.
-
-        Parameters
-        ----------
-        ticks : iterable of float or None
-            Tick values in data coordinates. Values must lie within
-            ``[ymin, ymax]``. If ``None``, y-axis ticks are generated
-            automatically.
-        """
-        if ticks is None:
-            self._y_ticks = None
-        else:
-            ticks = np.asarray(list(ticks), dtype=float)
-
-            if ticks.ndim != 1 or len(ticks) == 0:
-                raise ValueError("y ticks must be a non-empty 1D sequence.")
-
-            if np.any(~np.isfinite(ticks)):
-                raise ValueError("y ticks must contain finite values.")
-
-            if np.any(np.diff(ticks) <= 0):
-                raise ValueError("y ticks must be strictly increasing.")
-
-            if np.any(ticks < self._ymin) or np.any(ticks > self._ymax):
-                raise ValueError("y ticks must lie within [ymin, ymax].")
-
-            self._y_ticks = ticks
-
+    @y_ticks.setter
+    def y_ticks(self, ticks: Iterable[float] | None) -> None:
+        self._y_ticks = self._parse_ticks(ticks, self._ymin, self._ymax, "y")
         self.update()
 
     @property
@@ -1437,6 +1435,79 @@ class QtLinearInterpolator(QWidget):
         self._nodes = nodes
         self.nodes_changed.emit()
         self.update()
+
+    def set_background_histogram(
+        self,
+        counts: Iterable[float] | None,
+        edges: Iterable[float] | None = None,
+    ) -> None:
+        """Show a histogram of the input values behind the curve.
+
+        Parameters
+        ----------
+        counts : iterable of float or None
+            Non-negative counts, or ``None`` to remove the histogram.
+        edges : iterable of float, optional
+            ``len(counts) + 1`` increasing X edges (data coordinates).
+            Required when ``counts`` is given.
+
+        Raises
+        ------
+        ValueError
+            If ``edges`` is missing or does not match ``counts``.
+
+        Notes
+        -----
+        Bar heights use a logarithmic scale, ``log(1 + count)``,
+        normalized to the plot height, so that sparse values stay
+        visible next to a dominant peak. The histogram has no axis: it
+        only shows where the data are.
+        """
+        if counts is None:
+            self._background_histogram = None
+            self.update()
+            return
+
+        counts = np.asarray(counts, dtype=np.float64).ravel()
+        edges = None if edges is None else np.asarray(edges, dtype=np.float64)
+
+        if edges is None or edges.size != counts.size + 1:
+            raise ValueError("edges must contain len(counts) + 1 values.")
+
+        self._background_histogram = (counts, edges)
+        self.update()
+
+    def _draw_background_histogram(self, painter: QPainter) -> None:
+        """Draw the background histogram (see set_background_histogram)."""
+        if self._background_histogram is None:
+            return
+
+        counts, edges = self._background_histogram
+        peak = np.log1p(counts.max()) if counts.size else 0.0
+
+        if peak <= 0:
+            return
+
+        left, top, width, height = self._plot_rect()
+        span = self._view_xmax - self._view_xmin
+
+        x = left + (edges - self._view_xmin) / span * width
+        heights = np.log1p(counts) / peak * height
+
+        color = QColor(self._histogram_color)
+        color.setAlpha(70)
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(color)
+        painter.drawRects(
+            [
+                QRectF(x0, top + height - h, max(x1 - x0, 1.0), h)
+                for x0, x1, h in zip(
+                    x[:-1].tolist(), x[1:].tolist(), heights.tolist()
+                )
+                if h > 0
+            ]
+        )
 
     def reset(self) -> None:
         """Remove all interior nodes.
@@ -1823,7 +1894,7 @@ class QtLinearInterpolator(QWidget):
         self,
         axis: str,
     ) -> np.ndarray:
-        """Return tick positions for one axis.
+        """Return the tick positions of one axis inside the visible range.
 
         Parameters
         ----------
@@ -1833,30 +1904,21 @@ class QtLinearInterpolator(QWidget):
         Returns
         -------
         numpy.ndarray
-            Tick positions in data coordinates. Explicitly configured ticks
-            are returned when available; otherwise, evenly spaced ticks are
-            generated from the corresponding interpolation bounds.
+            The explicit ticks inside the visible range when they are
+            set, nice ticks (see :meth:`QtProfilePlot.nice_ticks`)
+            otherwise.
         """
         if axis == "x":
-            if self._x_ticks is not None:
-                return self._x_ticks
-            return np.linspace(
-                self._view_xmin,
-                self._view_xmax,
-                self._grid_x + 1,
-            )
+            explicit = self._x_ticks
+            low, high, count = self._view_xmin, self._view_xmax, self._grid_x
+        else:
+            explicit = self._y_ticks
+            low, high, count = self._view_ymin, self._view_ymax, self._grid_y
 
-        if axis == "y":
-            if self._y_ticks is not None:
-                return self._y_ticks
-            return np.linspace(
-                self._view_ymin,
-                self._view_ymax,
-                self._grid_y + 1,
-            )
+        if explicit is None:
+            return np.asarray(QtProfilePlot.nice_ticks(low, high, count))
 
-        raise ValueError("axis must be 'x' or 'y'")
-
+        return explicit[(explicit >= low) & (explicit <= high)]
 
     def _draw_grid(self, painter: QPainter) -> None:
         """Draw major and minor grid lines.
@@ -1900,14 +1962,21 @@ class QtLinearInterpolator(QWidget):
         if self._show_grid:
             painter.setPen(QPen(self._grid_color, self._grid_width))
 
-            for value in x_ticks[1:-1]:
+            # Lines on the plot border are hidden by the frame.
+            for value in x_ticks:
+                if not self._view_xmin < value < self._view_xmax:
+                    continue
+
                 x = self._to_widget(value, self._ymin).x()
                 painter.drawLine(
                     QPointF(x, top),
                     QPointF(x, top + height),
                 )
 
-            for value in y_ticks[1:-1]:
+            for value in y_ticks:
+                if not self._view_ymin < value < self._view_ymax:
+                    continue
+
                 y = self._to_widget(self._xmin, value).y()
                 painter.drawLine(
                     QPointF(left, y),
@@ -2043,6 +2112,7 @@ class QtLinearInterpolator(QWidget):
         painter.save()
         painter.setClipRect(*rect)
         self._draw_grid(painter)
+        self._draw_background_histogram(painter)
         painter.restore()
 
         painter.setPen(QPen(self._border_color, self._border_width))

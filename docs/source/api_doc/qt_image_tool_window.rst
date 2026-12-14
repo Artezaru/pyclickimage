@@ -23,9 +23,10 @@ pyclickimage.qt_image_tool_window
 
 .. autofunction:: pyclickimage.qt_image_tool_window.colorize
 
-.. autofunction:: pyclickimage.qt_image_tool_window.histogram_counts
-
 .. autofunction:: pyclickimage.qt_image_tool_window.fit_nodes_to_domain
 
 .. autodata:: pyclickimage.qt_image_tool_window.COLORMAPS
+   :annotation:
+
+.. autodata:: pyclickimage.qt_image_tool_window.CHANNEL_COLORS
    :annotation:

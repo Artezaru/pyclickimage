@@ -189,36 +189,6 @@ class ClickManager:
         y = float(y) if y is not None else None
         self.groups[group_name].append((x, y))
 
-    def to_half_shift_on(self):
-        r"""
-        Shift all points by -0.5 to use pixel-centered coordinates.
-
-        Point (a, b) -> (a - 0.5, b - 0.5)
-        """
-        for group_name, points in self.groups.items():
-            self.groups[group_name] = [
-                (
-                    (x - 0.5) if x is not None else None,
-                    (y - 0.5) if y is not None else None,
-                )
-                for (x, y) in points
-            ]
-
-    def to_half_shift_off(self):
-        r"""
-        Reverse the half-pixel shift.
-
-        Point (a, b) -> (a + 0.5, b + 0.5)
-        """
-        for group_name, points in self.groups.items():
-            self.groups[group_name] = [
-                (
-                    (x + 0.5) if x is not None else None,
-                    (y + 0.5) if y is not None else None,
-                )
-                for (x, y) in points
-            ]
-
     def extract_group(
         self, group_name: str, *, precision_mode: PrecisionMode = "float"
     ) -> Group:
