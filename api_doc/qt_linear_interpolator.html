@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pyclickimage.qt_linear_interpolator &#8212; pyclickimage 4.0.0 documentation</title>
+    <title>pyclickimage.qt_linear_interpolator &#8212; pyclickimage 4.1.0 documentation</title>
   
   
   
@@ -26,18 +26,18 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=3304f9e4"></script>
+    <script src="../_static/documentation_options.js?v=42d1b3bd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api_doc/qt_linear_interpolator';</script>
@@ -45,7 +45,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="pyclickimage.theme" href="theme.html" />
-    <link rel="prev" title="pyclickimage.qt_profile_plot" href="qt_profile_plot.html" />
+    <link rel="prev" title="pyclickimage.qt_settings_widgets" href="qt_settings_widgets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -97,7 +97,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">pyclickimage 4.0.0 documentation</p>
+    <p class="title logo__title">pyclickimage 4.1.0 documentation</p>
   
 </a></div>
     
@@ -174,14 +174,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -201,7 +201,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -215,7 +215,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -265,14 +265,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -304,12 +304,16 @@
 <li class="toctree-l1"><a class="reference internal" href="annotation_session.html">pyclickimage.annotation_session</a></li>
 <li class="toctree-l1"><a class="reference internal" href="click_manager.html">pyclickimage.click_manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="common.html">pyclickimage.common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="histogram_tools.html">pyclickimage.histogram_tools</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="qt_image_tool_window.html">pyclickimage.qt_image_tool_window</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_image_viewer.html">pyclickimage.qt_image_viewer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_histogram.html">pyclickimage.qt_histogram</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_histogram_window.html">pyclickimage.qt_histogram_window</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_profile_plot.html">pyclickimage.qt_profile_plot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_profile_settings_window.html">pyclickimage.qt_profile_settings_window</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_settings_widgets.html">pyclickimage.qt_settings_widgets</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pyclickimage.qt_linear_interpolator</a></li>
 </ul>
 <ul class="nav bd-sidenav">
@@ -351,7 +355,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -393,7 +397,10 @@ coordinates are constrained to the
 <li><p>configurable X and Y axis titles;</p></li>
 <li><p>configurable value formatters for both axes;</p></li>
 <li><p>configurable colors, fonts and line widths;</p></li>
-<li><p>configurable margins around the plotting area.</p></li>
+<li><p>configurable margins around the plotting area;</p></li>
+<li><p>an optional background histogram of the input values
+(<a class="reference internal" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_background_histogram" title="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_background_histogram"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_background_histogram()</span></code></a>), to place the nodes where the
+data are.</p></li>
 </ul>
 <p>End nodes are always present and cannot be removed. Interior nodes can
 be created with a left-button double click, moved by dragging and
@@ -466,6 +473,12 @@ y-coordinate, new x-coordinate and new y-coordinate.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_background_histogram">
+<span class="sig-name descname"><span class="pre">_draw_background_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator._draw_background_histogram"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_background_histogram" title="Link to this definition">#</a></dt>
+<dd><p>Draw the background histogram (see set_background_histogram).</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_grid">
 <span class="sig-name descname"><span class="pre">_draw_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator._draw_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_grid" title="Link to this definition">#</a></dt>
 <dd><p>Draw major and minor grid lines.</p>
@@ -485,15 +498,15 @@ y-coordinate, new x-coordinate and new y-coordinate.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator._get_ticks">
 <span class="sig-name descname"><span class="pre">_get_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator._get_ticks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._get_ticks" title="Link to this definition">#</a></dt>
-<dd><p>Return tick positions for one axis.</p>
+<dd><p>Return the tick positions of one axis inside the visible range.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>axis</strong> (<em>{&quot;x&quot;</em><em>, </em><em>&quot;y&quot;}</em>) – Axis for which tick positions are requested.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tick positions in data coordinates. Explicitly configured ticks
-are returned when available; otherwise, evenly spaced ticks are
-generated from the corresponding interpolation bounds.</p>
+<dd class="field-even"><p>The explicit ticks inside the visible range when they are
+set, nice ticks (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">QtProfilePlot.nice_ticks()</span></code>)
+otherwise.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>numpy.ndarray</p>
@@ -550,6 +563,32 @@ or <code class="docutils literal notranslate"><span class="pre">None</span></cod
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator._parse_ticks">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_parse_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">low</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator._parse_ticks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._parse_ticks" title="Link to this definition">#</a></dt>
+<dd><p>Validate explicit tick positions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ticks</strong> (<em>iterable</em><em> of </em><em>float</em><em> or </em><em>None</em>) – Tick positions, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for automatic ticks.</p></li>
+<li><p><strong>low</strong> (<em>float</em>) – Bounds the ticks must lie within.</p></li>
+<li><p><strong>high</strong> (<em>float</em>) – Bounds the ticks must lie within.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Axis name used in error messages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The ticks as a float array.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray or None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the ticks are empty, not finite, not strictly increasing
+    or outside <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1034,6 +1073,29 @@ arguments is the optional sequence of the names of the signal’s arguments.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_background_histogram">
+<span class="sig-name descname"><span class="pre">set_background_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">counts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator.set_background_histogram"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_background_histogram" title="Link to this definition">#</a></dt>
+<dd><p>Show a histogram of the input values behind the curve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>counts</strong> (<em>iterable</em><em> of </em><em>float</em><em> or </em><em>None</em>) – Non-negative counts, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to remove the histogram.</p></li>
+<li><p><strong>edges</strong> (<em>iterable</em><em> of </em><em>float</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">len(counts)</span> <span class="pre">+</span> <span class="pre">1</span></code> increasing X edges (data coordinates).
+Required when <code class="docutils literal notranslate"><span class="pre">counts</span></code> is given.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">edges</span></code> is missing or does not match <code class="docutils literal notranslate"><span class="pre">counts</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Bar heights use a logarithmic scale, <code class="docutils literal notranslate"><span class="pre">log(1</span> <span class="pre">+</span> <span class="pre">count)</span></code>,
+normalized to the plot height, so that sparse values stay
+visible next to a dominant peak. The histogram has no axis: it
+only shows where the data are.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_domain">
 <span class="sig-name descname"><span class="pre">set_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator.set_domain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_domain" title="Link to this definition">#</a></dt>
 <dd><p>Replace the interpolation domain in a single operation.</p>
@@ -1109,32 +1171,6 @@ in any order.</p>
 </dl>
 <p class="rubric">Notes</p>
 <p>Only the display is affected; the interpolation is unchanged.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_x_ticks">
-<span class="sig-name descname"><span class="pre">set_x_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator.set_x_ticks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_x_ticks" title="Link to this definition">#</a></dt>
-<dd><p>Set explicit x-axis tick positions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ticks</strong> (<em>iterable</em><em> of </em><em>float</em><em> or </em><em>None</em>) – Tick values in data coordinates. Values must lie within
-<code class="docutils literal notranslate"><span class="pre">[xmin,</span> <span class="pre">xmax]</span></code>. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, x-axis ticks are generated
-automatically.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_y_ticks">
-<span class="sig-name descname"><span class="pre">set_y_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_linear_interpolator.html#QtLinearInterpolator.set_y_ticks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_y_ticks" title="Link to this definition">#</a></dt>
-<dd><p>Set explicit y-axis tick positions.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ticks</strong> (<em>iterable</em><em> of </em><em>float</em><em> or </em><em>None</em>) – Tick values in data coordinates. Values must lie within
-<code class="docutils literal notranslate"><span class="pre">[ymin,</span> <span class="pre">ymax]</span></code>. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, y-axis ticks are generated
-automatically.</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py property">
@@ -1256,14 +1292,14 @@ return the text that should be displayed on the X axis.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.x_ticks">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x_ticks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.x_ticks" title="Link to this definition">#</a></dt>
-<dd><p>X-axis tick positions.</p>
+<dd><p>Explicit X tick positions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> (default): “nice” ticks (steps of 1, 2, 2.5 or 5 times a
+power of ten) are built inside the visible X range. Explicit
+ticks must be strictly increasing and lie within
+<code class="docutils literal notranslate"><span class="pre">[xmin,</span> <span class="pre">xmax]</span></code>; they are reset when the domain changes.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Explicit x-axis tick values. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, ticks are generated
-automatically from <code class="docutils literal notranslate"><span class="pre">xmin</span></code>, <code class="docutils literal notranslate"><span class="pre">xmax</span></code> and <code class="docutils literal notranslate"><span class="pre">grid_x</span></code>.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>tuple of float or None</p>
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1335,14 +1371,11 @@ return the text that should be displayed on the Y axis.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.y_ticks">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y_ticks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.y_ticks" title="Link to this definition">#</a></dt>
-<dd><p>Y-axis tick positions.</p>
+<dd><p>Explicit Y tick positions.</p>
+<p>Same rules as <a class="reference internal" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.x_ticks" title="pyclickimage.qt_linear_interpolator.QtLinearInterpolator.x_ticks"><code class="xref py py-attr docutils literal notranslate"><span class="pre">x_ticks</span></code></a>, within <code class="docutils literal notranslate"><span class="pre">[ymin,</span> <span class="pre">ymax]</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Explicit y-axis tick values. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, ticks are generated
-automatically from <code class="docutils literal notranslate"><span class="pre">ymin</span></code>, <code class="docutils literal notranslate"><span class="pre">ymax</span></code> and <code class="docutils literal notranslate"><span class="pre">grid_y</span></code>.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>tuple of float or None</p>
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1427,12 +1460,12 @@ Values outside the interpolation domain are replaced by NaN.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="qt_profile_plot.html"
+       href="qt_settings_widgets.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pyclickimage.qt_profile_plot</p>
+        <p class="prev-next-title">pyclickimage.qt_settings_widgets</p>
       </div>
     </a>
     <a class="right-next"
@@ -1451,7 +1484,7 @@ Values outside the interpolation domain are replaced by NaN.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1467,6 +1500,7 @@ Values outside the interpolation domain are replaced by NaN.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._bool_property"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._bool_property()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._color_property"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._color_property()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_axes"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._draw_axes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_background_histogram"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._draw_background_histogram()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_grid"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._draw_grid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._draw_mouse_coordinates"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._draw_mouse_coordinates()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._get_ticks"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._get_ticks()</span></code></a></li>
@@ -1474,6 +1508,7 @@ Values outside the interpolation domain are replaced by NaN.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._int_property"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._int_property()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._move_node"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._move_node()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._node_at"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._node_at()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._parse_ticks"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._parse_ticks()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._plot_rect"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._plot_rect()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._remove_node"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._remove_node()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator._to_data"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator._to_data()</span></code></a></li>
@@ -1517,11 +1552,10 @@ Values outside the interpolation domain are replaced by NaN.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.nodes_changed"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.nodes_changed</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.paintEvent"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.paintEvent()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.reset"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.reset()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_background_histogram"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.set_background_histogram()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_domain"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.set_domain()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_nodes"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.set_nodes()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_view"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.set_view()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_x_ticks"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.set_x_ticks()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.set_y_ticks"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.set_y_ticks()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.show_axes"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.show_axes</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.show_grid"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.show_grid</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_linear_interpolator.QtLinearInterpolator.show_labels"><code class="docutils literal notranslate"><span class="pre">QtLinearInterpolator.show_labels</span></code></a></li>
@@ -1572,8 +1606,8 @@ Values outside the interpolation domain are replaced by NaN.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1606,7 +1640,7 @@ Values outside the interpolation domain are replaced by NaN.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

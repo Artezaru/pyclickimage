@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pyclickimage.qt_profile_plot &#8212; pyclickimage 4.0.0 documentation</title>
+    <title>pyclickimage.qt_profile_plot &#8212; pyclickimage 4.1.0 documentation</title>
   
   
   
@@ -26,26 +26,26 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=3304f9e4"></script>
+    <script src="../_static/documentation_options.js?v=42d1b3bd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api_doc/qt_profile_plot';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="pyclickimage.qt_linear_interpolator" href="qt_linear_interpolator.html" />
-    <link rel="prev" title="pyclickimage.qt_histogram" href="qt_histogram.html" />
+    <link rel="next" title="pyclickimage.qt_profile_settings_window" href="qt_profile_settings_window.html" />
+    <link rel="prev" title="pyclickimage.qt_histogram_window" href="qt_histogram_window.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -97,7 +97,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">pyclickimage 4.0.0 documentation</p>
+    <p class="title logo__title">pyclickimage 4.1.0 documentation</p>
   
 </a></div>
     
@@ -174,14 +174,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -201,7 +201,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -215,7 +215,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -265,14 +265,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -304,12 +304,16 @@
 <li class="toctree-l1"><a class="reference internal" href="annotation_session.html">pyclickimage.annotation_session</a></li>
 <li class="toctree-l1"><a class="reference internal" href="click_manager.html">pyclickimage.click_manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="common.html">pyclickimage.common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="histogram_tools.html">pyclickimage.histogram_tools</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="qt_image_tool_window.html">pyclickimage.qt_image_tool_window</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_image_viewer.html">pyclickimage.qt_image_viewer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_histogram.html">pyclickimage.qt_histogram</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_histogram_window.html">pyclickimage.qt_histogram_window</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pyclickimage.qt_profile_plot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_profile_settings_window.html">pyclickimage.qt_profile_settings_window</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_settings_widgets.html">pyclickimage.qt_settings_widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_linear_interpolator.html">pyclickimage.qt_linear_interpolator</a></li>
 </ul>
 <ul class="nav bd-sidenav">
@@ -351,7 +355,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -489,19 +493,40 @@ be placed to the right of an image.</p>
 <span class="p">)</span>
 </pre></div>
 </div>
+<p>Display several curves sharing the same X coordinates (for example
+the R, G and B channels of a color image):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span><span class="o">.</span><span class="n">set_curves</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">,</span>
+    <span class="p">[(</span><span class="n">red</span><span class="p">,</span> <span class="n">QColor</span><span class="p">(</span><span class="s2">"red"</span><span class="p">)),</span> <span class="p">(</span><span class="n">green</span><span class="p">,</span> <span class="n">QColor</span><span class="p">(</span><span class="s2">"green"</span><span class="p">))],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Fix the visible part of the axes, independently of the data:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span><span class="o">.</span><span class="n">x_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">100.0</span><span class="p">,</span> <span class="mf">200.0</span><span class="p">)</span>
+<span class="n">plot</span><span class="o">.</span><span class="n">y_range</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">255.0</span><span class="p">)</span>
+</pre></div>
+</div>
 <p class="rubric">Notes</p>
 <p>The widget intentionally performs its own drawing rather than using
 Qt Charts or another plotting library.</p>
 <p>The current implementation uses linear mappings for both axes.</p>
-<p><strong>Ticks and axis range.</strong> For each axis:</p>
+<p><strong>Ticks and axis range.</strong> For each axis, the range is, by order of
+priority:</p>
 <ul class="simple">
-<li><p>explicit ticks (a sequence of at least two distinct values) are
-used as given, and the axis spans <code class="docutils literal notranslate"><span class="pre">[min(ticks),</span> <span class="pre">max(ticks)]</span></code>;
-data outside this range are clipped to the plot area;</p></li>
-<li><p>otherwise the axis spans the finite data range and
-<code class="docutils literal notranslate"><span class="pre">grid</span> <span class="pre">+</span> <span class="pre">1</span></code> equally spaced ticks are built.</p></li>
+<li><p>the explicit range (<code class="docutils literal notranslate"><span class="pre">x_range</span></code> / <code class="docutils literal notranslate"><span class="pre">y_range</span></code>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[min(ticks),</span> <span class="pre">max(ticks)]</span></code> when explicit ticks (a sequence of at
+least two distinct values) are given;</p></li>
+<li><p>the finite data range.</p></li>
 </ul>
+<p>Explicit ticks are used as given (those outside the range are not
+drawn). Otherwise “nice” ticks (steps of 1, 2, 2.5 or 5 times a
+power of ten) are built inside the range. Data outside the range
+are clipped to the plot area.</p>
 <p>The major grid lines are drawn at the tick positions.</p>
+<p><strong>Large profiles.</strong> When a curve has many more samples than the plot
+has pixels, each pixel column is reduced to the minimum and maximum
+of its samples before drawing, so the drawing cost depends on the
+widget size, not on the number of samples.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
@@ -544,52 +569,6 @@ Y axis is at the bottom.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._draw_horizontal_grid">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_draw_horizontal_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._draw_horizontal_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._draw_horizontal_grid" title="Link to this definition">#</a></dt>
-<dd><p>Draw equally spaced horizontal grid lines.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>painter</strong> (<em>QPainter</em>) – Painter used for rendering.</p></li>
-<li><p><strong>left</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>right</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>top</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>bottom</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>line_count</strong> (<em>int</em>) – Number of intervals.</p></li>
-<li><p><strong>color</strong> (<em>QColor</em>) – Grid line color.</p></li>
-<li><p><strong>width</strong> (<em>int</em>) – Grid line width.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">line_count</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._draw_vertical_grid">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_draw_vertical_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QColor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._draw_vertical_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._draw_vertical_grid" title="Link to this definition">#</a></dt>
-<dd><p>Draw equally spaced vertical grid lines.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>painter</strong> (<em>QPainter</em>) – Painter used for rendering.</p></li>
-<li><p><strong>left</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>right</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>top</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>bottom</strong> (<em>int</em>) – Plot boundaries.</p></li>
-<li><p><strong>line_count</strong> (<em>int</em>) – Number of intervals.</p></li>
-<li><p><strong>color</strong> (<em>QColor</em>) – Grid line color.</p></li>
-<li><p><strong>width</strong> (<em>int</em>) – Grid line width.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">line_count</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._frame">
 <span class="sig-name descname"><span class="pre">_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._frame"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._frame" title="Link to this definition">#</a></dt>
 <dd><p>Draw the border around the plotting area.</p>
@@ -609,10 +588,31 @@ Y axis is at the bottom.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._grid">
 <span class="sig-name descname"><span class="pre">_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._grid" title="Link to this definition">#</a></dt>
-<dd><p>Draw the minor and major grid.</p>
-<p>The minor grid is made of equally spaced lines. The major grid
-lines are drawn at the tick positions, so they always match the
-ticks and labels.</p>
+<dd><p>Draw the grid lines at the tick positions.</p>
+<p>The grid lines always match the ticks and labels.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._highlight">
+<span class="sig-name descname"><span class="pre">_highlight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._highlight"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._highlight" title="Link to this definition">#</a></dt>
+<dd><p>Draw the highlighted X span as a translucent band.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._labels_fit">
+<span class="sig-name descname"><span class="pre">_labels_fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">along_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._labels_fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._labels_fit" title="Link to this definition">#</a></dt>
+<dd><p>Return a test telling whether tick labels fit along an axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>formatter</strong> (<em>callable</em>) – Label formatter of the axis.</p></li>
+<li><p><strong>length</strong> (<em>int</em>) – Length of the axis in pixels.</p></li>
+<li><p><strong>along_width</strong> (<em>bool</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> if the axis is horizontal on screen (labels side by
+side: their width matters), <code class="docutils literal notranslate"><span class="pre">False</span></code> if it is vertical
+(their height matters).</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -635,7 +635,7 @@ plot, <code class="docutils literal notranslate"><span class="pre">x_min</span><
 <dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._line">
 <span class="sig-name descname"><span class="pre">_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QPainter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._line" title="Link to this definition">#</a></dt>
-<dd><p>Draw the sampled profile.</p>
+<dd><p>Draw every curve.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -652,9 +652,10 @@ plot, <code class="docutils literal notranslate"><span class="pre">x_min</span><
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>The line is clipped to the plot area, so values outside an
-explicit tick range do not overflow on the labels. Non-finite
-samples break the line.</p>
+<p>The lines are clipped to the plot area, so values outside the Y
+range do not overflow on the labels. Non-finite samples break
+the line. Only the samples inside the X range are drawn, and
+dense curves are reduced to a min / max pair per pixel column.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -719,6 +720,30 @@ horizontal screen coordinate in <code class="docutils literal notranslate"><span
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._parse_range">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_parse_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._parse_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._parse_range" title="Link to this definition">#</a></dt>
+<dd><p>Validate an axis range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>Sequence</em><em>[</em><em>float</em><em>] or </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">(vmin,</span> <span class="pre">vmax)</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Name used in error messages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The validated range.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float or None</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the range does not hold two finite values with
+    <code class="docutils literal notranslate"><span class="pre">vmin</span> <span class="pre">&lt;</span> <span class="pre">vmax</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._parse_ticks">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_parse_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._parse_ticks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._parse_ticks" title="Link to this definition">#</a></dt>
 <dd><p>Convert a tick sequence to a list of floats.</p>
@@ -740,15 +765,43 @@ floats.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._reduce_per_pixel">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_reduce_per_pixel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._reduce_per_pixel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._reduce_per_pixel" title="Link to this definition">#</a></dt>
+<dd><p>Reduce a dense curve to a min / max pair per pixel column.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>numpy.ndarray</em>) – Samples, <code class="docutils literal notranslate"><span class="pre">x</span></code> strictly increasing.</p></li>
+<li><p><strong>y</strong> (<em>numpy.ndarray</em>) – Samples, <code class="docutils literal notranslate"><span class="pre">x</span></code> strictly increasing.</p></li>
+<li><p><strong>x_min</strong> (<em>float</em>) – X axis range.</p></li>
+<li><p><strong>x_max</strong> (<em>float</em>) – X axis range.</p></li>
+<li><p><strong>pixels</strong> (<em>int</em>) – Number of pixel columns along the X axis.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>x, y</strong> – Reduced samples (two per non-empty column). Columns without
+finite value give <code class="docutils literal notranslate"><span class="pre">NaN</span></code> and break the line.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._resolve_axis">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_resolve_axis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intervals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._resolve_axis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._resolve_axis" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_resolve_axis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ticks</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intervals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">explicit_range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._resolve_axis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._resolve_axis" title="Link to this definition">#</a></dt>
 <dd><p>Return the ticks and the range of one axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>ticks</strong> (<em>list</em><em> of </em><em>float</em><em> or </em><em>None</em>) – Explicit ticks.</p></li>
-<li><p><strong>values</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>) – Data values along the axis.</p></li>
-<li><p><strong>intervals</strong> (<em>int</em>) – Number of intervals of the automatic ticks.</p></li>
+<li><p><strong>values</strong> (<em>array-like</em>) – Data values along the axis.</p></li>
+<li><p><strong>intervals</strong> (<em>int</em>) – Approximate number of intervals of the automatic ticks.</p></li>
+<li><p><strong>explicit_range</strong> (<em>tuple</em><em> of </em><em>float</em><em>, </em><em>optional</em>) – Explicit <code class="docutils literal notranslate"><span class="pre">(vmin,</span> <span class="pre">vmax)</span></code> range.</p></li>
+<li><p><strong>fits</strong> (<em>callable</em><em>, </em><em>optional</em>) – Returns whether automatic ticks fit in the widget (labels
+not overlapping). The number of intervals is reduced until
+it does.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -764,12 +817,11 @@ floats.</p>
 </dl>
 <p class="rubric">Notes</p>
 <ul class="simple">
-<li><p>Explicit ticks with at least two distinct values: used as
-given, the range is <code class="docutils literal notranslate"><span class="pre">[min(ticks),</span> <span class="pre">max(ticks)]</span></code>.</p></li>
-<li><p>Otherwise: the range is the finite data range (widened by
-<code class="docutils literal notranslate"><span class="pre">0.5</span></code> on each side when constant, <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> without
-finite value) and <code class="docutils literal notranslate"><span class="pre">intervals</span> <span class="pre">+</span> <span class="pre">1</span></code> equally spaced ticks are
-built.</p></li>
+<li><p>Range: <code class="docutils literal notranslate"><span class="pre">explicit_range</span></code>, else <code class="docutils literal notranslate"><span class="pre">[min(ticks),</span> <span class="pre">max(ticks)]</span></code>
+for explicit ticks with at least two distinct values, else the
+finite data range (widened by <code class="docutils literal notranslate"><span class="pre">0.5</span></code> on each side when
+constant, <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> without finite value).</p></li>
+<li><p>Ticks: the explicit ticks, else nice ticks inside the range.</p></li>
 </ul>
 </dd></dl>
 
@@ -808,6 +860,23 @@ of the plot.</p></li>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._visible_slice">
+<span class="sig-name descname"><span class="pre">_visible_slice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">slice</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._visible_slice"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._visible_slice" title="Link to this definition">#</a></dt>
+<dd><p>Return the samples to draw for an X range.</p>
+<p>One extra sample is kept on each side so that the line reaches
+the plot borders. All samples are kept when <code class="docutils literal notranslate"><span class="pre">x</span></code> is not
+strictly increasing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot._visible_y_values">
+<span class="sig-name descname"><span class="pre">_visible_y_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_min</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot._visible_y_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot._visible_y_values" title="Link to this definition">#</a></dt>
+<dd><p>Return the Y values of every curve inside <code class="docutils literal notranslate"><span class="pre">[x_min,</span> <span class="pre">x_max]</span></code>.</p>
+<p>Used for the automatic Y range, so that it follows the visible
+part of the curves when <code class="docutils literal notranslate"><span class="pre">x_range</span></code> is set.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.background_color">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">background_color</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.background_color" title="Link to this definition">#</a></dt>
@@ -817,7 +886,39 @@ of the plot.</p></li>
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.clear">
 <span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot.clear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.clear" title="Link to this definition">#</a></dt>
 <dd><p>Remove all plotted data.</p>
-<p>The widget itself remains visible, but the profile is removed.</p>
+<p>The widget itself remains visible, but the profile is removed.
+Ranges, ticks and the highlighted span are kept.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.curves">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">curves</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.curves" title="Link to this definition">#</a></dt>
+<dd><p>Copy of the curves as <code class="docutils literal notranslate"><span class="pre">(y_values,</span> <span class="pre">color)</span></code> pairs.</p>
+<p><code class="docutils literal notranslate"><span class="pre">color</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> for curves drawn with <code class="docutils literal notranslate"><span class="pre">line_color</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.highlight_color">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">highlight_color</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.highlight_color" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.highlight_range">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">highlight_range</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.highlight_range" title="Link to this definition">#</a></dt>
+<dd><p>Highlighted span of the X axis.</p>
+<p>The span is drawn as a translucent band with a border, behind
+the curves. <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) hides it. Typical use: show the
+part of an image visible in a zoomed viewer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float or None</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py property">
@@ -834,6 +935,33 @@ of the plot.</p></li>
 <dd class="field-odd"><p>int</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.nice_ticks">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nice_ticks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot.nice_ticks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.nice_ticks" title="Link to this definition">#</a></dt>
+<dd><p>Return “nice” tick positions inside a range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vmin</strong> (<em>float</em>) – Range, with <code class="docutils literal notranslate"><span class="pre">vmin</span> <span class="pre">&lt;</span> <span class="pre">vmax</span></code>.</p></li>
+<li><p><strong>vmax</strong> (<em>float</em>) – Range, with <code class="docutils literal notranslate"><span class="pre">vmin</span> <span class="pre">&lt;</span> <span class="pre">vmax</span></code>.</p></li>
+<li><p><strong>count</strong> (<em>int</em><em>, </em><em>default=5</em>) – Approximate number of intervals.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Multiples of a step of <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">2.5</span></code> or <code class="docutils literal notranslate"><span class="pre">5</span></code> times a
+power of ten, inside <code class="docutils literal notranslate"><span class="pre">[vmin,</span> <span class="pre">vmax]</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of float</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">QtProfilePlot</span><span class="o">.</span><span class="n">nice_ticks</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span>
+<span class="go">[0.0, 50.0, 100.0, 150.0, 200.0, 250.0]</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py property">
@@ -882,9 +1010,55 @@ of the plot.</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.plot_rect">
+<span class="sig-name descname"><span class="pre">plot_rect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QRect</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot.plot_rect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.plot_rect" title="Link to this definition">#</a></dt>
+<dd><p>Return the plotting area in widget coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rectangle whose left / right (or top / bottom in
+<code class="docutils literal notranslate"><span class="pre">vertical</span></code> mode) edges correspond exactly to the minimum
+and maximum of the X axis. Invalid (empty) when the widget
+is too small.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>QRect</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The X value <code class="docutils literal notranslate"><span class="pre">x_min</span></code> is drawn at <code class="docutils literal notranslate"><span class="pre">rect.left()</span></code> (<code class="docutils literal notranslate"><span class="pre">top()</span></code> in
+<code class="docutils literal notranslate"><span class="pre">vertical</span></code> mode) and <code class="docutils literal notranslate"><span class="pre">x_max</span></code> at <code class="docutils literal notranslate"><span class="pre">left()</span> <span class="pre">+</span> <span class="pre">width()</span></code>
+(<code class="docutils literal notranslate"><span class="pre">top()</span> <span class="pre">+</span> <span class="pre">height()</span></code>). This lets a host align the X axis with
+another widget, for example an image viewer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.set_curves">
+<span class="sig-name descname"><span class="pre">set_curves</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">curves</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">QColor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot.set_curves"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.set_curves" title="Link to this definition">#</a></dt>
+<dd><p>Set several curves sharing the same X coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>Sequence</em><em>[</em><em>float</em><em>]</em>) – X coordinates, common to every curve.</p></li>
+<li><p><strong>curves</strong> (<em>Sequence</em>) – Each item is either the Y values of a curve (drawn with
+<a class="reference internal" href="#pyclickimage.qt_profile_plot.QtProfilePlot.line_color" title="pyclickimage.qt_profile_plot.QtProfilePlot.line_color"><code class="xref py py-attr docutils literal notranslate"><span class="pre">line_color</span></code></a>) or a <code class="docutils literal notranslate"><span class="pre">(y_values,</span> <span class="pre">color)</span></code> pair, where
+<code class="docutils literal notranslate"><span class="pre">color</span></code> is anything accepted by <code class="docutils literal notranslate"><span class="pre">QColor</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>.
+Curves are drawn in order (the last one on top).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If a curve does not have the same number of values as <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Values are stored as <code class="docutils literal notranslate"><span class="pre">float64</span></code> NumPy arrays. Non-finite values
+are allowed: they are ignored when computing the automatic range
+and break the line.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.set_data">
 <span class="sig-name descname"><span class="pre">set_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_profile_plot.html#QtProfilePlot.set_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.set_data" title="Link to this definition">#</a></dt>
-<dd><p>Set the sampled profile data.</p>
+<dd><p>Set the sampled profile data (single curve).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -900,6 +1074,8 @@ of the plot.</p></li>
 <p>Values are converted to <code class="docutils literal notranslate"><span class="pre">float</span></code> before being stored.
 Non-finite values (<code class="docutils literal notranslate"><span class="pre">NaN</span></code>, <code class="docutils literal notranslate"><span class="pre">inf</span></code>) are allowed: they are
 ignored when computing the automatic range and break the line.</p>
+<p>The curve is drawn with <a class="reference internal" href="#pyclickimage.qt_profile_plot.QtProfilePlot.line_color" title="pyclickimage.qt_profile_plot.QtProfilePlot.line_color"><code class="xref py py-attr docutils literal notranslate"><span class="pre">line_color</span></code></a>. Equivalent to
+<code class="docutils literal notranslate"><span class="pre">set_curves(x,</span> <span class="pre">[y])</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -986,17 +1162,6 @@ beside the right side of an image.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.show_minor_grid">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">show_minor_grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_minor_grid" title="Link to this definition">#</a></dt>
-<dd><p>Whether minor grid lines are displayed.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.show_ticks">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">show_ticks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_ticks" title="Link to this definition">#</a></dt>
 <dd><p>Whether tick marks are displayed.</p>
@@ -1030,6 +1195,19 @@ beside the right side of an image.</p>
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.x_range">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x_range</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x_range" title="Link to this definition">#</a></dt>
+<dd><p>Explicit range of the X axis.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> (default): the range comes from the explicit ticks or
+from the data. Samples outside the range are not drawn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.x_ticks">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">x_ticks</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x_ticks" title="Link to this definition">#</a></dt>
 <dd><p>Explicit X-axis tick positions.</p>
@@ -1058,7 +1236,8 @@ equal), equally spaced ticks are built from the data range.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.y">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y" title="Link to this definition">#</a></dt>
-<dd><p>Copy of the Y values.</p>
+<dd><p>Copy of the Y values of the first curve.</p>
+<p>Empty when no curve is set.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list[float]</p>
@@ -1073,6 +1252,19 @@ equal), equally spaced ticks are built from the data range.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Callable[[float], str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pyclickimage.qt_profile_plot.QtProfilePlot.y_range">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">y_range</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y_range" title="Link to this definition">#</a></dt>
+<dd><p>Explicit range of the Y axis.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> (default): the range comes from the explicit ticks or
+from the data. Values outside the range are clipped.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1119,20 +1311,20 @@ equally spaced ticks are built from the data range.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="qt_histogram.html"
+       href="qt_histogram_window.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pyclickimage.qt_histogram</p>
+        <p class="prev-next-title">pyclickimage.qt_histogram_window</p>
       </div>
     </a>
     <a class="right-next"
-       href="qt_linear_interpolator.html"
+       href="qt_profile_settings_window.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">pyclickimage.qt_linear_interpolator</p>
+        <p class="prev-next-title">pyclickimage.qt_profile_settings_window</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1143,7 +1335,7 @@ equally spaced ticks are built from the data range.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1160,41 +1352,52 @@ equally spaced ticks are built from the data range.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.VERTICAL"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.VERTICAL</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._axes"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._axes()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._color_property"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._color_property()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._draw_horizontal_grid"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._draw_horizontal_grid()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._draw_vertical_grid"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._draw_vertical_grid()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._frame"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._frame()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._grid"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._grid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._highlight"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._highlight()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._labels_fit"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._labels_fit()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._labels_x"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._labels_x()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._labels_y"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._labels_y()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._line"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._line()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._map_x"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._map_x()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._map_y"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._map_y()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._paint_plot"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._paint_plot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._parse_range"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._parse_range()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._parse_ticks"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._parse_ticks()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._reduce_per_pixel"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._reduce_per_pixel()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._resolve_axis"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._resolve_axis()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._ticks_x"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._ticks_x()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._ticks_y"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._ticks_y()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._titles"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._titles()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._visible_slice"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._visible_slice()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot._visible_y_values"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot._visible_y_values()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.background_color"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.background_color</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.clear"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.clear()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.curves"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.curves</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.highlight_color"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.highlight_color</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.highlight_range"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.highlight_range</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.line_color"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.line_color</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.line_width"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.line_width</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.nice_ticks"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.nice_ticks()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.orientation"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.orientation</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.paintEvent"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.paintEvent()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.plot_rect"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.plot_rect()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.set_curves"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.set_curves()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.set_data"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.set_data()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.set_function"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.set_function()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.set_orientation"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.set_orientation()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_axes"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.show_axes</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_grid"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.show_grid</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_labels"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.show_labels</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_minor_grid"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.show_minor_grid</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.show_ticks"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.show_ticks</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.x</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x_formatter"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.x_formatter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x_range"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.x_range</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x_ticks"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.x_ticks</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.x_title"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.x_title</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.y</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y_formatter"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.y_formatter</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y_range"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.y_range</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y_ticks"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.y_ticks</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_profile_plot.QtProfilePlot.y_title"><code class="docutils literal notranslate"><span class="pre">QtProfilePlot.y_title</span></code></a></li>
 </ul>
@@ -1224,8 +1427,8 @@ equally spaced ticks are built from the data range.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1258,7 +1461,7 @@ equally spaced ticks are built from the data range.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

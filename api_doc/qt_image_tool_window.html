@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pyclickimage.qt_image_tool_window &#8212; pyclickimage 4.0.0 documentation</title>
+    <title>pyclickimage.qt_image_tool_window &#8212; pyclickimage 4.1.0 documentation</title>
   
   
   
@@ -26,18 +26,18 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=3304f9e4"></script>
+    <script src="../_static/documentation_options.js?v=42d1b3bd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api_doc/qt_image_tool_window';</script>
@@ -45,7 +45,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="pyclickimage.qt_image_viewer" href="qt_image_viewer.html" />
-    <link rel="prev" title="pyclickimage.common" href="common.html" />
+    <link rel="prev" title="pyclickimage.histogram_tools" href="histogram_tools.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -97,7 +97,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">pyclickimage 4.0.0 documentation</p>
+    <p class="title logo__title">pyclickimage 4.1.0 documentation</p>
   
 </a></div>
     
@@ -174,14 +174,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -201,7 +201,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -215,7 +215,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -265,14 +265,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -304,12 +304,16 @@
 <li class="toctree-l1"><a class="reference internal" href="annotation_session.html">pyclickimage.annotation_session</a></li>
 <li class="toctree-l1"><a class="reference internal" href="click_manager.html">pyclickimage.click_manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="common.html">pyclickimage.common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="histogram_tools.html">pyclickimage.histogram_tools</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pyclickimage.qt_image_tool_window</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_image_viewer.html">pyclickimage.qt_image_viewer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_histogram.html">pyclickimage.qt_histogram</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_histogram_window.html">pyclickimage.qt_histogram_window</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_profile_plot.html">pyclickimage.qt_profile_plot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_profile_settings_window.html">pyclickimage.qt_profile_settings_window</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qt_settings_widgets.html">pyclickimage.qt_settings_widgets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="qt_linear_interpolator.html">pyclickimage.qt_linear_interpolator</a></li>
 </ul>
 <ul class="nav bd-sidenav">
@@ -351,7 +355,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -378,7 +382,7 @@
 <h1>pyclickimage.qt_image_tool_window<a class="headerlink" href="#pyclickimage-qt-image-tool-window" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyclickimage.qt_image_tool_window.</span></span><span class="sig-name descname"><span class="pre">QtImageToolWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_open</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_profiles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_shift</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_proportion</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.8,</span> <span class="pre">0.8)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pyclickimage.qt_image_tool_window.</span></span><span class="sig-name descname"><span class="pre">QtImageToolWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">QWidget</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">remove_open</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_profiles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_proportion</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.8,</span> <span class="pre">0.8)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QMainWindow</span></code></p>
 <p>Image viewer with profiles, histogram and intensity interpolation.</p>
 <p>The window displays a 2D numerical image (grayscale or color) and
@@ -386,12 +390,18 @@ provides:</p>
 <ul class="simple">
 <li><p>zoom, pan, crosshair and markers (through <code class="xref py py-class docutils literal notranslate"><span class="pre">QtImageViewer</span></code>);</p></li>
 <li><p>horizontal and vertical intensity profiles under the cursor,
-arranged in a resizable 2 x 2 grid;</p></li>
-<li><p>a histogram of the whole image, or of a region selected with a
-right-button drag;</p></li>
+arranged in a resizable 2 x 2 grid, configured in the <em>Profile
+settings</em> window (intensity range, full image or follow view,
+original or processed values, averaged lines). Color images give
+one curve per channel (R, G, B) plus the luminance (Y);</p></li>
+<li><p>a histogram window (whole image, visible area or region selected
+with a right-button drag; original or processed values; one curve
+per channel for color images) with statistics;</p></li>
 <li><p>an intensity interpolation: a piecewise-linear curve
 (<code class="xref py py-class docutils literal notranslate"><span class="pre">QtLinearInterpolator</span></code>) mapping intensities to the
-normalized display range, followed by an OpenCV colormap.</p></li>
+normalized display range, followed by an OpenCV colormap. The
+histogram of the analyzed region is drawn behind the curve, and
+<em>Auto contrast</em> fits the curve to its percentiles.</p></li>
 </ul>
 <p>It can be used on its own, or embedded in another application which
 manages the images (<code class="docutils literal notranslate"><span class="pre">set_image</span></code>) and listens to the re-emitted
@@ -406,8 +416,6 @@ turned into a child widget by Qt.</p></li>
 <li><p><strong>remove_open</strong> (<em>bool</em><em>, </em><em>default=False</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the <em>Open</em> action is not created. Use it when the
 host application manages the images.</p></li>
 <li><p><strong>show_profiles</strong> (<em>bool</em><em>, </em><em>default=False</em>) – Initial visibility of the profiles.</p></li>
-<li><p><strong>half_shift</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Coordinate convention of the viewer. <code class="docutils literal notranslate"><span class="pre">True</span></code> places the center
-of the first pixel at <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>.</p></li>
 <li><p><strong>image_proportion</strong> (<em>tuple</em><em> of </em><em>float</em><em>, </em><em>default=</em><em>(</em><em>0.8</em><em>, </em><em>0.8</em><em>)</em>) – Initial <code class="docutils literal notranslate"><span class="pre">(horizontal,</span> <span class="pre">vertical)</span></code> fraction of the area given to
 the image cell when the profiles are visible. The profiles share
 the remaining <code class="docutils literal notranslate"><span class="pre">(0.2,</span> <span class="pre">0.2)</span></code>.</p></li>
@@ -428,9 +436,10 @@ uses it to show the histogram of the selected region.</p></li>
 <a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.clear_image" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.clear_image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clear_image()</span></code></a>.</p></li>
 <li><p><strong>display_updated</strong> (<em>pyqtSignal</em><em>(</em><em>)</em>) – Emitted after the displayed pixels were recomputed (image,
 colormap, nodes or display mode change).</p></li>
-<li><p><strong>coordinates</strong> (<em>All coordinates are image</em>)</p></li>
-<li><p><strong>viewer</strong> (<em>following the</em>)</p></li>
-<li><p><strong>half_shift</strong><strong>)</strong><strong>.</strong> (<em>convention</em><em> (</em><em>see</em>)</p></li>
+<li><p><strong>pixel-center</strong> (<em>All coordinates are image coordinates with the</em>)</p></li>
+<li><p><strong>viewer</strong> (<em>convention</em><em> of </em><em>the</em>)</p></li>
+<li><p><strong>``</strong><strong>(</strong><strong>i</strong> – </p></li>
+<li><p><strong>j</strong><strong>)</strong><strong>``.</strong></p></li>
 </ul>
 </dd>
 </dl>
@@ -458,9 +467,32 @@ colormap, nodes or display mode change).</p></li>
 </dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.profile_settings">
+<span class="sig-name descname"><span class="pre">profile_settings</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.profile_settings" title="Link to this definition">#</a></dt>
+<dd><p>Settings of the profiles (intensity and position axes, plotted
+values, averaged lines), shown by <em>Profile settings…</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="qt_profile_settings_window.html#pyclickimage.qt_profile_settings_window.QtProfileSettingsWindow" title="pyclickimage.qt_profile_settings_window.QtProfileSettingsWindow">QtProfileSettingsWindow</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram_window">
+<span class="sig-name descname"><span class="pre">histogram_window</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram_window" title="Link to this definition">#</a></dt>
+<dd><p>Histogram window (settings, plot and statistics).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="qt_histogram_window.html#pyclickimage.qt_histogram_window.QtHistogramWindow" title="pyclickimage.qt_histogram_window.QtHistogramWindow">QtHistogramWindow</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram">
 <span class="sig-name descname"><span class="pre">histogram</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram" title="Link to this definition">#</a></dt>
-<dd><p>Histogram widget (displayed in a separate window).</p>
+<dd><p>Plot widget of <a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram_window" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram_window"><code class="xref py py-attr docutils literal notranslate"><span class="pre">histogram_window</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="qt_histogram.html#pyclickimage.qt_histogram.QtHistogram" title="pyclickimage.qt_histogram.QtHistogram">QtHistogram</a></p>
@@ -581,11 +613,11 @@ conflicts with the host application.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._apply_profile_range">
-<span class="sig-name descname"><span class="pre">_apply_profile_range</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._apply_profile_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._apply_profile_range" title="Link to this definition">#</a></dt>
-<dd><p>Set the intensity ticks of both profiles.</p>
-<p><code class="docutils literal notranslate"><span class="pre">None</span></code> lets <code class="xref py py-class docutils literal notranslate"><span class="pre">QtProfilePlot</span></code> build the ticks from the
-displayed data; explicit ticks fix the axis to their range.</p>
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._analysis_region">
+<span class="sig-name descname"><span class="pre">_analysis_region</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._analysis_region"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._analysis_region" title="Link to this definition">#</a></dt>
+<dd><p>Region used by the histograms and by <em>Auto contrast</em>.</p>
+<p>The region of the histogram window while it is open, the whole
+image otherwise.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -608,6 +640,28 @@ actual minimum and maximum intensities of the current image.</p></li>
 </ul>
 <p>Only the display of the curve is affected, not the
 interpolation: nodes outside the cropped view are kept.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._average_lines">
+<span class="sig-name descname"><span class="pre">_average_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._average_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._average_lines" title="Link to this definition">#</a></dt>
+<dd><p>Mean of the lines centered on <code class="docutils literal notranslate"><span class="pre">index</span></code> along <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>array</strong> (<em>numpy.ndarray</em>) – 2D array.</p></li>
+<li><p><strong>index</strong> (<em>int</em>) – Central row (<code class="docutils literal notranslate"><span class="pre">axis=0</span></code>) or column (<code class="docutils literal notranslate"><span class="pre">axis=1</span></code>).</p></li>
+<li><p><strong>axis</strong> (<em>int</em>) – <code class="docutils literal notranslate"><span class="pre">0</span></code>: average rows (horizontal profile), <code class="docutils literal notranslate"><span class="pre">1</span></code>: average
+columns (vertical profile).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>1D float64 profile.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -695,9 +749,51 @@ bottom of the image cell.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._image_channels">
+<span class="sig-name descname"><span class="pre">_image_channels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">luminance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="qt_histogram_window.html#pyclickimage.qt_histogram_window.HistogramChannel" title="pyclickimage.qt_histogram_window.HistogramChannel"><span class="pre">HistogramChannel</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._image_channels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._image_channels" title="Link to this definition">#</a></dt>
+<dd><p>Return the 2D arrays analyzed for a source, with their colors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;processed&quot;</span></code>.</p></li>
+<li><p><strong>luminance</strong> (<em>bool</em><em>, </em><em>default=True</em>) – For color images, also return the luminance (the scalar
+image used by the analysis) after R, G and B.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whole-image channels, in drawing order: <code class="docutils literal notranslate"><span class="pre">R,</span> <span class="pre">G,</span> <span class="pre">B</span> <span class="pre">(,</span> <span class="pre">Y)</span></code>
+for an original color image, a single <code class="docutils literal notranslate"><span class="pre">&quot;Value&quot;</span></code> channel
+otherwise. Empty without image.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of <a class="reference internal" href="qt_histogram_window.html#pyclickimage.qt_histogram_window.HistogramChannel" title="pyclickimage.qt_histogram_window.HistogramChannel">HistogramChannel</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._image_range">
+<span class="sig-name descname"><span class="pre">_image_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._image_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._image_range" title="Link to this definition">#</a></dt>
+<dd><p>Finite <code class="docutils literal notranslate"><span class="pre">(min,</span> <span class="pre">max)</span></code> of every channel of the whole image.</p>
+<p>Cached per source until the image or the curve changes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._mono_color">
+<span class="sig-name descname"><span class="pre">_mono_color</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">QColor</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._mono_color"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._mono_color" title="Link to this definition">#</a></dt>
+<dd><p>Color of single-channel curves: black, white on a dark plot.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._on_main_splitter_moved">
 <span class="sig-name descname"><span class="pre">_on_main_splitter_moved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._on_main_splitter_moved"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_main_splitter_moved" title="Link to this definition">#</a></dt>
 <dd><p>Store the vertical proportion after a user drag.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._on_nodes_changed">
+<span class="sig-name descname"><span class="pre">_on_nodes_changed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._on_nodes_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_nodes_changed" title="Link to this definition">#</a></dt>
+<dd><p>Forget the processed values when the curve changes.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -722,6 +818,14 @@ bottom of the image cell.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._on_view_changed">
+<span class="sig-name descname"><span class="pre">_on_view_changed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._on_view_changed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_view_changed" title="Link to this definition">#</a></dt>
+<dd><p>Follow the zoom and the pan of the viewer.</p>
+<p>Updates the profile axes, and the histograms when they analyze
+the visible area.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._pixel_index">
 <span class="sig-name descname"><span class="pre">_pixel_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coordinate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._pixel_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._pixel_index" title="Link to this definition">#</a></dt>
 <dd><p>Convert an image coordinate to a pixel index.</p>
@@ -740,9 +844,102 @@ bottom of the image cell.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>With <code class="docutils literal notranslate"><span class="pre">half_shift=True</span></code> pixel <code class="docutils literal notranslate"><span class="pre">i</span></code> covers <code class="docutils literal notranslate"><span class="pre">[i</span> <span class="pre">-</span> <span class="pre">0.5,</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">0.5[</span></code>
-(rounding). With <code class="docutils literal notranslate"><span class="pre">half_shift=False</span></code> it covers <code class="docutils literal notranslate"><span class="pre">[i,</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">1[</span></code>
-(floor).</p>
+<p>Pixel <code class="docutils literal notranslate"><span class="pre">i</span></code> covers <code class="docutils literal notranslate"><span class="pre">[i</span> <span class="pre">-</span> <span class="pre">0.5,</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">0.5[</span></code> (pixel-center
+convention), so the index is the rounded coordinate.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._processed_values">
+<span class="sig-name descname"><span class="pre">_processed_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._processed_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._processed_values" title="Link to this definition">#</a></dt>
+<dd><p>Return the interpolated values of the scalar image.</p>
+<p>Computed on demand (the <em>Processed</em> display computes them too)
+and kept until the image or the curve changes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_view_range">
+<span class="sig-name descname"><span class="pre">_profile_view_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qt_profile_plot.html#pyclickimage.qt_profile_plot.QtProfilePlot" title="pyclickimage.qt_profile_plot.QtProfilePlot"><span class="pre">QtProfilePlot</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizontal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._profile_view_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_view_range" title="Link to this definition">#</a></dt>
+<dd><p>Pixel range aligned with the viewer (<em>Follow view</em> mode).</p>
+<p>The edges of the plotting area of <code class="docutils literal notranslate"><span class="pre">plot</span></code> are projected, in
+screen coordinates, onto the viewer: the resulting image
+coordinates become the position range of the profile, so each
+pixel of the profile is exactly aligned with the image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> in image coordinates (pixel centers are
+the pixel indices), or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the plot has no valid
+area.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple of float or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_visible_span">
+<span class="sig-name descname"><span class="pre">_profile_visible_span</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizontal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._profile_visible_span"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_visible_span" title="Link to this definition">#</a></dt>
+<dd><p>Visible part of the image in pixel indices (<em>Full</em> mode).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> clipped to the image, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the
+whole image is visible along the axis.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple of float or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_y_range">
+<span class="sig-name descname"><span class="pre">_profile_y_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">curves</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_range</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._profile_y_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_y_range" title="Link to this definition">#</a></dt>
+<dd><p>Return the intensity range of one profile.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>curves</strong> (<em>list</em><em> of </em><em>numpy.ndarray</em>) – Curves of the profile (used by the <code class="docutils literal notranslate"><span class="pre">&quot;curve&quot;</span></code> mode).</p></li>
+<li><p><strong>x_range</strong> (<em>tuple</em><em> of </em><em>float</em><em> or </em><em>None</em>) – Visible pixel range of the profile, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for all.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(vmin,</span> <span class="pre">vmax)</span></code> with <code class="docutils literal notranslate"><span class="pre">vmin</span> <span class="pre">&lt;</span> <span class="pre">vmax</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._refresh_histograms">
+<span class="sig-name descname"><span class="pre">_refresh_histograms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._refresh_histograms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._refresh_histograms" title="Link to this definition">#</a></dt>
+<dd><p>Recompute every histogram of the analyzed region.</p>
+<p>Only the open windows are updated:</p>
+<ul class="simple">
+<li><p>histogram window: channels of its source and region, title,
+and region rectangle on the image (<code class="docutils literal notranslate"><span class="pre">&quot;selection&quot;</span></code> region);</p></li>
+<li><p>interpolation window: histogram of the scalar image over the
+curve domain, drawn behind the curve.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._region_bounds">
+<span class="sig-name descname"><span class="pre">_region_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">region</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._region_bounds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._region_bounds" title="Link to this definition">#</a></dt>
+<dd><p>Return the pixel bounds <code class="docutils literal notranslate"><span class="pre">(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code> of a region.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>region</strong> (<em>str</em>) – A key of <code class="xref py py-data docutils literal notranslate"><span class="pre">qt_histogram_window.HISTOGRAM_REGIONS</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bounds clipped to the image, ends excluded. The whole image
+when the region is empty (no selection, nothing visible).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of int</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -754,6 +951,12 @@ bottom of the image cell.</p>
 <dd class="field-odd"><p><strong>reset_view</strong> (<em>bool</em>) – Forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">QtImageViewer.set_image()</span></code>.</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._schedule_histogram_refresh">
+<span class="sig-name descname"><span class="pre">_schedule_histogram_refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._schedule_histogram_refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._schedule_histogram_refresh" title="Link to this definition">#</a></dt>
+<dd><p>Recompute the histograms shortly, see <a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._refresh_histograms" title="pyclickimage.qt_image_tool_window.QtImageToolWindow._refresh_histograms"><code class="xref py py-meth docutils literal notranslate"><span class="pre">_refresh_histograms()</span></code></a>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -788,6 +991,18 @@ bottom of the image cell.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._type_range">
+<span class="sig-name descname"><span class="pre">_type_range</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._type_range"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._type_range" title="Link to this definition">#</a></dt>
+<dd><p>Nominal range of the values of a source.</p>
+<ul class="simple">
+<li><p>processed values: output range of the interpolation curve;</p></li>
+<li><p>integer images: <code class="docutils literal notranslate"><span class="pre">[iinfo.min,</span> <span class="pre">iinfo.max]</span></code> of the dtype;</p></li>
+<li><p>floating-point images: <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> when the values fit in it,
+their finite range otherwise.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._update_interpolation_indicator">
 <span class="sig-name descname"><span class="pre">_update_interpolation_indicator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._update_interpolation_indicator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._update_interpolation_indicator" title="Link to this definition">#</a></dt>
 <dd><p>Color the <em>Interpolation</em> button when the curve is customized.</p>
@@ -797,6 +1012,20 @@ bottom of the image cell.</p>
 mode (semi-transparent, since the button is then disabled): the
 custom curve will apply as soon as the <em>Processed</em> display is
 selected.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._update_profile_axes">
+<span class="sig-name descname"><span class="pre">_update_profile_axes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._update_profile_axes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._update_profile_axes" title="Link to this definition">#</a></dt>
+<dd><p>Update the ranges and the highlighted span of both profiles.</p>
+<p>Called when the view, the layout or a setting changes. Cheap:
+the profile values are not recomputed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow._update_profile_data">
+<span class="sig-name descname"><span class="pre">_update_profile_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow._update_profile_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._update_profile_data" title="Link to this definition">#</a></dt>
+<dd><p>Recompute the curves at the last cursor position.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -836,6 +1065,28 @@ interpolation curve) and the colors set by the window itself
 (custom-interpolation indicator) need this call.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.auto_contrast">
+<span class="sig-name descname"><span class="pre">auto_contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">saturation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.auto_contrast"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.auto_contrast" title="Link to this definition">#</a></dt>
+<dd><p>Fit the interpolation curve to the analyzed values.</p>
+<p>The curve becomes a straight ramp between the <code class="docutils literal notranslate"><span class="pre">saturation</span></code> and
+<code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">-</span> <span class="pre">saturation</span></code> percentiles of the scalar image: values
+below are mapped to <code class="docutils literal notranslate"><span class="pre">ymin</span></code>, values above to <code class="docutils literal notranslate"><span class="pre">ymax</span></code>. The
+values come from the region of the histogram window when it is
+open, from the whole image otherwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>saturation</strong> (<em>float</em><em>, </em><em>default=0.5</em>) – Percentage of values saturated on each side, in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">50[</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">saturation</span></code> is not in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">50[</span></code>.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Nothing is changed when the analyzed values are constant (a
+message is shown in the status bar).</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.auto_marker">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">auto_marker</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.auto_marker" title="Link to this definition">#</a></dt>
@@ -853,7 +1104,7 @@ drawn by the host application.</p>
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.clear_image">
 <span class="sig-name descname"><span class="pre">clear_image</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.clear_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.clear_image" title="Link to this definition">#</a></dt>
 <dd><p>Remove the current image.</p>
-<p>The viewer, the profiles and the histogram are cleared. The
+<p>The viewer, the profiles and the histograms are cleared. The
 interpolation nodes are kept. Emits <a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.image_changed" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.image_changed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">image_changed</span></code></a>.</p>
 </dd></dl>
 
@@ -875,16 +1126,19 @@ the image.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.compute_histogram_on_image">
 <span class="sig-name descname"><span class="pre">compute_histogram_on_image</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.compute_histogram_on_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.compute_histogram_on_image" title="Link to this definition">#</a></dt>
-<dd><p>Show the histogram of the whole scalar image.</p>
-<p>Connected to the <em>Histogram</em> action. The histogram is recomputed
-at each call.</p>
+<dd><p>Show the histogram of the whole image.</p>
+<p>Connected to the <em>Histogram</em> action: selects the <code class="docutils literal notranslate"><span class="pre">&quot;image&quot;</span></code>
+region of the histogram window and opens it.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.compute_histogram_on_rectangle">
 <span class="sig-name descname"><span class="pre">compute_histogram_on_rectangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.compute_histogram_on_rectangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.compute_histogram_on_rectangle" title="Link to this definition">#</a></dt>
 <dd><p>Show the histogram of a rectangular region.</p>
-<p>Connected to <code class="xref py py-attr docutils literal notranslate"><span class="pre">QtImageViewer.rectangle_selected</span></code>.</p>
+<p>Connected to <code class="xref py py-attr docutils literal notranslate"><span class="pre">QtImageViewer.rectangle_selected</span></code>: stores the
+region, selects the <code class="docutils literal notranslate"><span class="pre">&quot;selection&quot;</span></code> region of the histogram
+window and opens it. The region stays drawn on the image while
+it is analyzed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -896,8 +1150,8 @@ at each call.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>The region is converted to pixel indices with the same convention
-as the profiles, so it is consistent with <code class="docutils literal notranslate"><span class="pre">half_shift</span></code>.</p>
+<p>The region keeps the pixels whose center (integer coordinates)
+is inside the rectangle.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -915,7 +1169,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id1"><span class="problematic" id="id2">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id3"><span class="problematic" id="id4">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -945,6 +1199,8 @@ arguments is the optional sequence of the names of the signal’s arguments.</p>
 <p>The filter is installed on <code class="xref py py-attr docutils literal notranslate"><span class="pre">main_splitter</span></code>: its resize
 event carries the final size of the grid, whereas the window’s
 own <code class="docutils literal notranslate"><span class="pre">resizeEvent</span></code> happens before the layout is updated.</p>
+<p>It is also installed on both profiles: their geometry defines
+the position range in <em>Follow view</em> mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -994,19 +1250,6 @@ for the analysis.</p>
 </dl>
 </dd></dl>
 
-<dl class="py property">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.half_shift">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">half_shift</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.half_shift" title="Link to this definition">#</a></dt>
-<dd><p>Coordinate convention of the viewer.</p>
-<p><code class="docutils literal notranslate"><span class="pre">True</span></code> places the center of the first pixel at <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0)</span></code>.
-Shared with <a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.viewer" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.viewer"><code class="xref py py-attr docutils literal notranslate"><span class="pre">viewer</span></code></a> (setting one sets the other).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.has_image">
 <span class="sig-name descname"><span class="pre">has_image</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.has_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.has_image" title="Link to this definition">#</a></dt>
@@ -1019,12 +1262,6 @@ Shared with <a class="reference internal" href="#pyclickimage.qt_image_tool_wind
 <dd class="field-even"><p>bool</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.hide_profile_cursor">
-<span class="sig-name descname"><span class="pre">hide_profile_cursor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.hide_profile_cursor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.hide_profile_cursor" title="Link to this definition">#</a></dt>
-<dd><p>Update the cursor label when the cursor leaves the image.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1042,7 +1279,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id3"><span class="problematic" id="id4">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id5"><span class="problematic" id="id6">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1071,22 +1308,6 @@ the image cell when the profiles are visible.</p>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the curve is the straight line from
 <code class="docutils literal notranslate"><span class="pre">(xmin,</span> <span class="pre">ymin)</span></code> to <code class="docutils literal notranslate"><span class="pre">(xmax,</span> <span class="pre">ymax)</span></code> without interior node,
 i.e. the curve set by <a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.reset_nodes" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.reset_nodes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset_nodes()</span></code></a>.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>bool</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.is_profiles_fitted">
-<span class="sig-name descname"><span class="pre">is_profiles_fitted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.is_profiles_fitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.is_profiles_fitted" title="Link to this definition">#</a></dt>
-<dd><p>Return whether the profile intensity axis is fitted.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the axis spans the range of the displayed
-profile, <code class="docutils literal notranslate"><span class="pre">False</span></code> if it spans the nominal range of the
-image type.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>bool</p>
@@ -1138,7 +1359,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id5"><span class="problematic" id="id6">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id7"><span class="problematic" id="id8">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1158,7 +1379,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id7"><span class="problematic" id="id8">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id9"><span class="problematic" id="id10">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1178,7 +1399,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id9"><span class="problematic" id="id10">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id11"><span class="problematic" id="id12">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1230,7 +1451,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id11"><span class="problematic" id="id12">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id13"><span class="problematic" id="id14">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1250,7 +1471,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id13"><span class="problematic" id="id14">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id15"><span class="problematic" id="id16">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1270,9 +1491,18 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id15"><span class="problematic" id="id16">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id17"><span class="problematic" id="id18">*</span></a>types, name</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.open_histogram">
+<span class="sig-name descname"><span class="pre">open_histogram</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.open_histogram"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_histogram" title="Link to this definition">#</a></dt>
+<dd><p>Show the histogram window with its current settings.</p>
+<p>The histogram, its statistics and the interpolation background
+are then kept up to date (image, view, curve and settings
+changes) while the window is open.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1292,6 +1522,13 @@ arguments is the optional sequence of the names of the signal’s arguments.</p>
 widget.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.open_profile_settings">
+<span class="sig-name descname"><span class="pre">open_profile_settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.open_profile_settings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_profile_settings" title="Link to this definition">#</a></dt>
+<dd><p>Show the <em>Profile settings</em> window (<a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.profile_settings" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.profile_settings"><code class="xref py py-attr docutils literal notranslate"><span class="pre">profile_settings</span></code></a>).</p>
+<p>Changes apply immediately.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.rectangle_selected">
 <span class="sig-name descname"><span class="pre">rectangle_selected</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.rectangle_selected" title="Link to this definition">#</a></dt>
@@ -1307,7 +1544,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id17"><span class="problematic" id="id18">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id19"><span class="problematic" id="id20">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1342,7 +1579,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id19"><span class="problematic" id="id20">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id21"><span class="problematic" id="id22">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1362,7 +1599,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id21"><span class="problematic" id="id22">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id23"><span class="problematic" id="id24">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1382,7 +1619,7 @@ If it is not specified then 0 is used.
 arguments is the optional sequence of the names of the signal’s arguments.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pyqtSignal(<a href="#id23"><span class="problematic" id="id24">*</span></a>types, name</p>
+<dd class="field-odd"><p>pyqtSignal(<a href="#id25"><span class="problematic" id="id26">*</span></a>types, name</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1486,25 +1723,6 @@ profile). Must be in <code class="docutils literal notranslate"><span class="pre
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.set_profiles_fitted">
-<span class="sig-name descname"><span class="pre">set_profiles_fitted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.set_profiles_fitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_profiles_fitted" title="Link to this definition">#</a></dt>
-<dd><p>Fit (or not) the profile intensity axis to the profile.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>value</strong> (<em>bool</em>) – <p><code class="docutils literal notranslate"><span class="pre">True</span></code>: the axis spans the minimum and maximum of the
-displayed profile, recomputed at each cursor move.</p>
-<p><code class="docutils literal notranslate"><span class="pre">False</span></code> (default): the axis spans the nominal range of
-the image type, <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">numpy.iinfo(dtype).max]</span></code> for unsigned
-integers and <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> for floating point.</p>
-</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>The setting is kept when the image changes. The toolbar action
-is kept in sync.</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.set_profiles_visible">
 <span class="sig-name descname"><span class="pre">set_profiles_visible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.set_profiles_visible"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_profiles_visible" title="Link to this definition">#</a></dt>
 <dd><p>Show or hide the profiles.</p>
@@ -1561,19 +1779,6 @@ interpolation window is kept in sync.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.update_histogram">
-<span class="sig-name descname"><span class="pre">update_histogram</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Histogram'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.update_histogram"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.update_histogram" title="Link to this definition">#</a></dt>
-<dd><p>Show the histogram window with its current bins.</p>
-<p>The window is created on first use, as a child window of this
-widget.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>title</strong> (<em>str</em><em>, </em><em>default=&quot;Histogram&quot;</em>) – Title of the histogram window.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.QtImageToolWindow.update_image">
 <span class="sig-name descname"><span class="pre">update_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#QtImageToolWindow.update_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.update_image" title="Link to this definition">#</a></dt>
 <dd><p>Update the currently displayed image.</p>
@@ -1606,6 +1811,8 @@ colors, a grayscale image is displayed in gray.</p>
 <p class="rubric">Notes</p>
 <p>The cursor label is updated even when the profiles are hidden.
 In <em>Processed</em> mode it also shows the mapped value.</p>
+<p>The curves depend on the profile settings, see
+<a class="reference internal" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_profile_settings" title="pyclickimage.qt_image_tool_window.QtImageToolWindow.open_profile_settings"><code class="xref py py-meth docutils literal notranslate"><span class="pre">open_profile_settings()</span></code></a>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1828,32 +2035,6 @@ alpha channel is dropped.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.histogram_counts">
-<span class="sig-prename descclassname"><span class="pre">pyclickimage.qt_image_tool_window.</span></span><span class="sig-name descname"><span class="pre">histogram_counts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_of_bins</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">256</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#histogram_counts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.histogram_counts" title="Link to this definition">#</a></dt>
-<dd><p>Compute a histogram over the finite values of an array.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>values</strong> (<em>numpy.ndarray</em>) – Values of any shape.</p></li>
-<li><p><strong>number_of_bins</strong> (<em>int</em><em>, </em><em>default=256</em>) – Number of equally spaced bins.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>counts</strong> (<em>numpy.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">float64</span></code> array of length <code class="docutils literal notranslate"><span class="pre">number_of_bins</span></code>.</p></li>
-<li><p><strong>edges</strong> (<em>numpy.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">float64</span></code> array of length <code class="docutils literal notranslate"><span class="pre">number_of_bins</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
-</ul>
-</p>
-</dd>
-</dl>
-<p class="rubric">Notes</p>
-<p>The result is meant for <code class="xref py py-meth docutils literal notranslate"><span class="pre">QtHistogram.set_bins()</span></code>. Binning with
-<code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.histogram()</span></code> keeps large images fast.</p>
-<p>A constant array produces a range widened with <a class="reference internal" href="#pyclickimage.qt_image_tool_window.widen_range" title="pyclickimage.qt_image_tool_window.widen_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">widen_range()</span></code></a>.
-An array without finite values produces zero counts on <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.fit_nodes_to_domain">
 <span class="sig-prename descclassname"><span class="pre">pyclickimage.qt_image_tool_window.</span></span><span class="sig-name descname"><span class="pre">fit_nodes_to_domain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ymax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/pyclickimage/qt_image_tool_window.html#fit_nodes_to_domain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyclickimage.qt_image_tool_window.fit_nodes_to_domain" title="Link to this definition">#</a></dt>
 <dd><p>Fit interpolation nodes to an interpolation domain.</p>
@@ -1901,6 +2082,18 @@ keeping its y-coordinate.</p></li>
 </dl>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="pyclickimage.qt_image_tool_window.CHANNEL_COLORS">
+<span class="sig-prename descclassname"><span class="pre">pyclickimage.qt_image_tool_window.</span></span><span class="sig-name descname"><span class="pre">CHANNEL_COLORS</span></span><a class="headerlink" href="#pyclickimage.qt_image_tool_window.CHANNEL_COLORS" title="Link to this definition">#</a></dt>
+<dd><p>Curve colors of the channels of color images, in
+the profiles and the histogram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, QColor]</p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 
 
@@ -1914,12 +2107,12 @@ keeping its y-coordinate.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="common.html"
+       href="histogram_tools.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pyclickimage.common</p>
+        <p class="prev-next-title">pyclickimage.histogram_tools</p>
       </div>
     </a>
     <a class="right-next"
@@ -1938,7 +2131,7 @@ keeping its y-coordinate.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -1952,6 +2145,8 @@ keeping its y-coordinate.</p></li>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.viewer"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.viewer</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.profile_settings"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.profile_settings</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram_window"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.histogram_window</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.histogram"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.histogram</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.interpolator"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.interpolator</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.source_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.source_image</span></code></a></li>
@@ -1959,24 +2154,41 @@ keeping its y-coordinate.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.processed_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.processed_image</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.display_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.display_image</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.VIEWER_SIGNALS"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.VIEWER_SIGNALS</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._apply_profile_range"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._apply_profile_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._analysis_region"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._analysis_region()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._apply_proportions"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._apply_proportions()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._apply_x_axis_range"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._apply_x_axis_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._average_lines"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._average_lines()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._configure_interpolator"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._configure_interpolator()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._connect_signals"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._connect_signals()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._create_interpolation_panel"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._create_interpolation_panel()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._create_layout"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._create_layout()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._create_toolbar"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._create_toolbar()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._image_channels"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._image_channels()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._image_range"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._image_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._mono_color"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._mono_color()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_main_splitter_moved"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._on_main_splitter_moved()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_nodes_changed"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._on_nodes_changed()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_processed_toggled"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._on_processed_toggled()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_row_splitter_moved"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._on_row_splitter_moved()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._on_view_changed"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._on_view_changed()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._pixel_index"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._pixel_index()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._processed_values"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._processed_values()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_view_range"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._profile_view_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_visible_span"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._profile_visible_span()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._profile_y_range"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._profile_y_range()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._refresh_histograms"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._refresh_histograms()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._region_bounds"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._region_bounds()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._render"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._render()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._schedule_histogram_refresh"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._schedule_histogram_refresh()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._set_qimage"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._set_qimage()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._set_viewer_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._set_viewer_image()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._type_range"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._type_range()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._update_interpolation_indicator"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._update_interpolation_indicator()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._update_profile_axes"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._update_profile_axes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow._update_profile_data"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow._update_profile_data()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.apply_colormap"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.apply_colormap()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.apply_theme"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.apply_theme()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.auto_contrast"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.auto_contrast()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.auto_marker"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.auto_marker</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.clear_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.clear_image()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.clear_markers"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.clear_markers()</span></code></a></li>
@@ -1990,13 +2202,10 @@ keeping its y-coordinate.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.eventFilter"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.eventFilter()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.get_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.get_image()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.get_selected_colormap"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.get_selected_colormap()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.half_shift"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.half_shift</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.has_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.has_image()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.hide_profile_cursor"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.hide_profile_cursor()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.image_changed"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.image_changed</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.image_proportion"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.image_proportion()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.is_default_interpolation"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.is_default_interpolation()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.is_profiles_fitted"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.is_profiles_fitted()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.is_profiles_visible"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.is_profiles_visible()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.is_x_axis_cropped"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.is_x_axis_cropped()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.left_click"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.left_click</span></code></a></li>
@@ -2007,8 +2216,10 @@ keeping its y-coordinate.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.mouse_entered"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.mouse_entered</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.mouse_left"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.mouse_left</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.mouse_moved"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.mouse_moved</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_histogram"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.open_histogram()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.open_image()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_interpolation"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.open_interpolation()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.open_profile_settings"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.open_profile_settings()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.rectangle_selected"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.rectangle_selected</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.reset_nodes"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.reset_nodes()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.reset_view"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.reset_view()</span></code></a></li>
@@ -2019,13 +2230,11 @@ keeping its y-coordinate.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_colormap"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.set_colormap()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.set_image()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_image_proportion"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.set_image_proportion()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_profiles_fitted"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.set_profiles_fitted()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_profiles_visible"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.set_profiles_visible()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.set_x_axis_cropped"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.set_x_axis_cropped()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.showEvent"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.showEvent()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.show_original"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.show_original()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.show_processed"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.show_processed()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.update_histogram"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.update_histogram()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.update_image"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.update_image()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.QtImageToolWindow.update_profiles"><code class="docutils literal notranslate"><span class="pre">QtImageToolWindow.update_profiles()</span></code></a></li>
 </ul>
@@ -2038,9 +2247,9 @@ keeping its y-coordinate.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.intensity_range"><code class="docutils literal notranslate"><span class="pre">intensity_range()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.normalize_for_display"><code class="docutils literal notranslate"><span class="pre">normalize_for_display()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.colorize"><code class="docutils literal notranslate"><span class="pre">colorize()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.histogram_counts"><code class="docutils literal notranslate"><span class="pre">histogram_counts()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.fit_nodes_to_domain"><code class="docutils literal notranslate"><span class="pre">fit_nodes_to_domain()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.COLORMAPS"><code class="docutils literal notranslate"><span class="pre">COLORMAPS</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyclickimage.qt_image_tool_window.CHANNEL_COLORS"><code class="docutils literal notranslate"><span class="pre">CHANNEL_COLORS</span></code></a></li>
 </ul>
   </nav></div>
 
@@ -2066,8 +2275,8 @@ keeping its y-coordinate.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2100,7 +2309,7 @@ keeping its y-coordinate.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
